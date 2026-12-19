@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>English with dtai — Học Tiếng Anh Thông Minh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --surface-tint: #F8FAFC;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+
+      --text: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+
+      --primary: #4F46E5;
+      --primary-hover: #4338CA;
+      --primary-soft: #EEF2FF;
+      --primary-border: #A5B4FC;
+
+      --sky: #0EA5E9;
+      --sky-soft: #F0F9FF;
+      --sky-border: #7DD3FC;
+
+      --violet: #7C3AED;
+      --violet-soft: #F5F3FF;
+      --violet-border: #C4B5FD;
+
+      --emerald: #10B981;
+      --emerald-dark: #047857;
+      --emerald-soft: #ECFDF5;
+      --emerald-border: #6EE7B7;
+
+      --amber: #F59E0B;
+      --amber-dark: #B45309;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FCD34D;
+
+      --coral: #EF4444;
+      --coral-dark: #B91C1C;
+      --coral-soft: #FEF2F2;
+      --coral-border: #FCA5A5;
+
+      --orange-soft: #FFF7ED;
+      --orange-text: #C2410C;
+      --orange-border: #FDBA74;
+
+      --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-pop: 0 18px 44px -8px rgba(15, 23, 42, 0.18), 0 0 0 1px #CBD5E1;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+      --font-ui: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-en: "Plus Jakarta Sans", "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-brand: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-ui);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 44px;
+    }
+
+    svg.icon {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.95;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    svg.icon-sm { width: 15px; height: 15px; }
+
+    /* Sticky Glassmorphism Top Nav */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .top-nav-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 11px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Custom Signature Brand Logo: English with dtai */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #4F46E5, #7C3AED 55%, #0EA5E9);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-brand);
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.04em;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      line-height: 1.1;
+    }
+
+    .brand-prefix {
+      font-family: var(--font-ui);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dtai {
+      font-family: var(--font-brand);
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      padding: 2px 9px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(79,70,229,0.11), rgba(14,165,233,0.13));
+      border: 1.5px solid rgba(99, 102, 241, 0.32);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .brand-dtai-text {
+      background: linear-gradient(120deg, #4F46E5 0%, #7C3AED 52%, #0EA5E9 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .meta-pill.streak { color: var(--amber-dark); background: var(--amber-soft); border-color: var(--amber-border); }
+
+    .meta-pill.notebook-btn {
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s var(--ease);
+    }
+    .meta-pill.notebook-btn:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+
+    .speed-group {
+      display: inline-flex;
+      background: var(--surface-tint);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      height: 34px;
+      align-items: center;
+    }
+
+    .speed-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s var(--ease);
+    }
+    .speed-btn.active { background: var(--primary); color: #fff; }
+
+    /* Main Container */
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 22px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Segmented Pill Tabs */
+    .segmented-tabs {
+      display: flex;
+      padding: 5px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow-card);
+      gap: 5px;
+    }
+
+    .seg-tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s var(--ease);
+    }
+
+    .seg-tab:hover { background: var(--surface-tint); color: var(--text); }
+    .seg-tab.active { background: var(--primary); color: #fff; box-shadow: 0 3px 10px rgba(79, 70, 229, 0.28); }
+
+    .tab-panel { display: none; flex-direction: column; gap: 20px; animation: fadeSlide 0.24s var(--ease); }
+    .tab-panel.active { display: flex; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Mobile Bottom Tab Bar */
+    .mobile-bottom-bar {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1.5px solid var(--border);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      justify-content: space-around;
+      gap: 4px;
+    }
+
+    .mob-tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+    .mob-tab-btn.active { color: var(--primary); background: var(--primary-soft); }
+
+    /* Sub-tabs inside Tab 2 */
+    .sub-tabs {
+      display: inline-flex;
+      gap: 5px;
+      padding: 5px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-card);
+      align-self: flex-start;
+    }
+
+    .sub-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s var(--ease);
+    }
+    .sub-tab-btn.active { background: var(--primary); color: #fff; }
+
+    .sub-panel { display: none; flex-direction: column; gap: 20px; }
+    .sub-panel.active { display: flex; animation: fadeSlide 0.2s var(--ease); }
+
+    /* Crisp Bordered Card Blocks with Accent Tops */
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .card.accent-indigo { border-top: 3.5px solid #6366F1; }
+    .card.accent-sky { border-top: 3.5px solid #0EA5E9; }
+    .card.accent-emerald { border-top: 3.5px solid #10B981; }
+    .card.accent-violet { border-top: 3.5px solid #7C3AED; }
+
+    .card-header-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 20px;
+      background: var(--surface-tint);
+      border-bottom: 1.5px solid var(--border-soft);
+    }
+
+    .card-header-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    .header-icon-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .header-icon-box.sky { background: var(--sky-soft); color: #0284C7; }
+    .header-icon-box.emerald { background: var(--emerald-soft); color: var(--emerald-dark); }
+    .header-icon-box.violet { background: var(--violet-soft); color: var(--violet); }
+
+    .card-body { padding: 20px; }
+
+    /* Collapsible Drawer */
+    .drawer {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .drawer-trigger {
+      width: 100%;
+      border: none;
+      background: var(--surface-tint);
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .drawer-trigger:hover { background: #EEF2FF; }
+    .drawer-chevron { transition: transform 0.24s var(--ease); color: var(--text-muted); }
+    .drawer.open .drawer-chevron { transform: rotate(180deg); color: var(--primary); }
+
+    .drawer-body { max-height: 0; overflow: hidden; transition: max-height 0.3s var(--ease); }
+    .drawer.open .drawer-body { max-height: 680px; }
+
+    .drawer-inner {
+      padding: 16px 18px;
+      border-top: 1.5px solid var(--border-soft);
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .drawer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .custom-text-panel {
+      border: 1.5px dashed var(--sky-border);
+      background: var(--sky-soft);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .custom-text-panel h4 {
+      margin: 0;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #0369A1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 135px; }
+    .field label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .select-input, .num-input, .mini-textarea {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      font-family: inherit;
+      font-size: 0.87rem;
+      color: var(--text);
+      background: #fff;
+      min-height: 40px;
+    }
+
+    .mini-textarea { min-height: 78px; resize: vertical; line-height: 1.5; }
+    .select-input:focus, .num-input:focus, .mini-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+
+    .custom-wrap { display: none; }
+    .custom-wrap.visible { display: flex; }
+
+    /* Buttons */
+    .btn {
+      border: 1.5px solid transparent;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      height: 40px;
+      padding: 0 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.16s var(--ease);
+    }
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25); }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-sky { background: #0284C7; color: #fff; }
+    .btn-sky:hover { background: #0369A1; }
+
+    .btn-secondary { background: var(--surface); color: var(--text-secondary); border-color: var(--border); }
+    .btn-secondary:hover { background: var(--surface-tint); color: var(--text); border-color: #94A3B8; }
+
+    .btn-amber { background: var(--amber-soft); color: var(--amber-dark); border-color: var(--amber-border); }
+    .btn-amber:hover { background: #FEF3C7; }
+
+    .btn-coral-outline { background: #fff; color: var(--coral-dark); border-color: var(--coral-border); height: 32px; padding: 0 11px; font-size: 0.78rem; }
+    .btn-coral-outline:hover { background: var(--coral-soft); }
+
+    .btn-saved { background: var(--emerald-soft); color: var(--emerald-dark); border-color: var(--emerald-border); height: 32px; padding: 0 11px; font-size: 0.78rem; cursor: default; }
+    .btn-sm { height: 33px; padding: 0 11px; font-size: 0.79rem; }
+
+    .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 16px; }
+
+    /* Category Pills + Passage Strip */
+    .library-wrap {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+
+    .cat-pill {
+      border: 1.5px solid var(--border-soft);
+      background: var(--surface-tint);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .cat-pill:hover { border-color: var(--primary-border); color: var(--primary); }
+    .cat-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .passage-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 2px 2px 8px;
+      scrollbar-width: thin;
+    }
+
+    .passage-card {
+      flex: 0 0 200px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-tint);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s var(--ease);
+    }
+    .passage-card:hover { border-color: var(--primary-border); background: #fff; transform: translateY(-1px); }
+    .passage-card.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .passage-card.generated { border-style: dashed; border-color: #6366F1; }
+
+    .p-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+    .score-chip { font-size: 0.67rem; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: var(--emerald-soft); color: var(--emerald-dark); border: 1px solid var(--emerald-border); }
+    .score-chip.low { background: var(--coral-soft); color: var(--coral-dark); border-color: var(--coral-border); }
+    .score-chip.gen { background: var(--violet-soft); color: var(--violet); border-color: var(--violet-border); }
+
+    .p-title { font-family: var(--font-en); font-size: 0.86rem; font-weight: 700; color: var(--text); margin: 0 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .p-sub { font-size: 0.74rem; color: var(--text-secondary); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Reading Surface */
+    .passage-title-block h2 { font-family: var(--font-en); font-size: 1.32rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+    .passage-title-block p { margin: 3px 0 0; font-size: 0.88rem; color: var(--text-secondary); }
+
+    .soft-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; background: #fff; border: 1px solid var(--border); color: var(--text-secondary); }
+    .soft-badge.indigo { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); }
+
+    .tip-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      margin: 14px 0 16px;
+    }
+
+    .reading-area {
+      font-family: var(--font-en);
+      font-size: 1.18rem;
+      line-height: 1.85;
+      color: #0F172A;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sentence-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+    }
+
+    .audio-dot {
+      flex-shrink: 0;
+      margin-top: 5px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.14s ease;
+    }
+    .audio-dot:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .audio-dot.speaking, .icon-btn.speaking { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .sentence-content { flex: 1; }
+
+    .word-token {
+      display: inline-block;
+      padding: 1px 4px;
+      margin: 0 1px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .word-token:hover { background: #E2E8F0; }
+    .word-token.selected-single { background: var(--primary-soft); color: var(--primary); font-weight: 700; box-shadow: inset 0 -2px 0 var(--primary); }
+    .word-token.selected-span { background: #E0E7FF; color: #312E81; font-weight: 700; margin: 0; padding: 1px 5px; border-radius: 0; box-shadow: inset 0 -2px 0 var(--primary); }
+    .word-token.selected-span.span-start { border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
+    .word-token.selected-span.span-end { border-top-right-radius: 6px; border-bottom-right-radius: 6px; }
+    .punct { color: #475569; margin-right: 3px; margin-left: -1px; }
+
+    .phrase-strip {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1.5px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .phrase-strip-label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-right: 2px; }
+
+    .phrase-pill {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-family: var(--font-en);
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .phrase-pill:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+
+    /* Translation Textarea */
+    textarea.translation-input {
+      width: 100%;
+      min-height: 128px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-family: var(--font-ui);
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--text);
+      background: #F8FAFC;
+      resize: vertical;
+      transition: all 0.16s ease;
+    }
+    textarea.translation-input:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.16);
+    }
+
+    /* Grading Results Card */
+    .grading-results { display: none; }
+    .grading-results.visible { display: block; animation: fadeSlide 0.25s var(--ease); }
+
+    .score-hero {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: #F8FAFC;
+      border: 1.5px solid var(--border-soft);
+      margin-bottom: 16px;
+    }
+
+    .ring-wrap { position: relative; width: 76px; height: 76px; flex-shrink: 0; }
+    .ring-wrap svg { width: 76px; height: 76px; transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: #E2E8F0; stroke-width: 7; }
+    .ring-fg { fill: none; stroke: var(--primary); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 201; stroke-dashoffset: 201; transition: stroke-dashoffset 0.7s var(--ease), stroke 0.3s ease; }
+    .ring-value { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-en); font-size: 1.1rem; font-weight: 800; }
+
+    .feedback-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .feedback-card.good { background: var(--emerald-soft); border-color: var(--emerald-border); }
+    .feedback-card.warn { background: var(--amber-soft); border-color: var(--amber-border); }
+    .feedback-card.low { background: var(--coral-soft); border-color: var(--coral-border); }
+
+    .fb-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .fb-badge { font-size: 0.73rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; }
+    .fb-badge.good { background: #D1FAE5; color: var(--emerald-dark); }
+    .fb-badge.warn { background: #FEF3C7; color: var(--amber-dark); }
+    .fb-badge.low { background: #FEE2E2; color: var(--coral-dark); }
+
+    .fb-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .fb-col { background: rgba(255,255,255,0.88); border: 1px solid rgba(15,23,42,0.08); border-radius: 8px; padding: 9px 11px; font-size: 0.87rem; }
+    .fb-col span { display: block; font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 3px; }
+
+    /* Tab 2: Sentence Builder */
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .filter-pill { border: 1.5px solid var(--border-soft); background: var(--surface-tint); color: var(--text-secondary); border-radius: 999px; padding: 5px 12px; font-family: inherit; font-size: 0.79rem; font-weight: 700; cursor: pointer; }
+    .filter-pill:hover { border-color: var(--primary-border); color: var(--primary); }
+    .filter-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .exercise-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .ex-dots { display: flex; flex-wrap: wrap; gap: 5px; }
+    .ex-dot { width: 29px; height: 29px; border-radius: 8px; border: 1.5px solid var(--border); background: #fff; color: var(--text-secondary); font-family: inherit; font-size: 0.77rem; font-weight: 700; cursor: pointer; }
+    .ex-dot.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .ex-dot.done:not(.active) { background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald-dark); }
+
+    .prompt-card {
+      background: linear-gradient(135deg, #F8FAFC, #EEF2FF);
+      border: 1.5px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .tense-lock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1.5px dashed var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .prompt-vi { font-size: 1.15rem; font-weight: 700; color: var(--text); line-height: 1.5; }
+    .signal-mark { background: #FDE68A; color: #78350F; padding: 1px 6px; border-radius: 5px; }
+
+    .hint-box { margin-top: 10px; padding: 10px 12px; border-radius: var(--radius-sm); font-size: 0.85rem; display: none; }
+    .hint-box.visible { display: block; animation: fadeSlide 0.18s var(--ease); }
+    .hint-box.step1 { background: var(--amber-soft); border: 1.5px solid var(--amber-border); color: #78350F; }
+    .hint-box.step2 { background: var(--primary-soft); border: 1.5px solid var(--primary-border); color: #312E81; }
+    .hint-box.step3 { background: var(--violet-soft); border: 1.5px solid var(--violet-border); color: #4C1D95; }
+
+    .formula-pill { display: inline-block; margin-top: 5px; padding: 3px 9px; border-radius: 6px; background: #fff; border: 1.5px solid var(--primary-border); font-family: ui-monospace, Menlo, monospace; font-size: 0.8rem; font-weight: 700; color: var(--primary); }
+
+    .role-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 0.8rem; }
+    .role-toggle { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; font-weight: 700; color: var(--text-secondary); user-select: none; }
+    .role-legend { display: flex; flex-wrap: wrap; gap: 5px; }
+    .legend-dot { font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid transparent; }
+    .legend-dot.S { background: var(--sky-soft); color: #0369A1; border-color: var(--sky-border); }
+    .legend-dot.V { background: var(--orange-soft); color: var(--orange-text); border-color: var(--orange-border); }
+    .legend-dot.O { background: var(--emerald-soft); color: var(--emerald-dark); border-color: var(--emerald-border); }
+    .legend-dot.T { background: var(--violet-soft); color: var(--violet); border-color: var(--violet-border); }
+
+    .zone-label { font-size: 0.74rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin: 14px 0 7px; }
+
+    .chip-zone {
+      min-height: 78px;
+      padding: 13px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      align-items: center;
+    }
+
+    .chip-zone.answer-zone { background: #FFFFFF; border-style: dashed; border-width: 2px; border-color: #94A3B8; }
+    .chip-zone.answer-zone.correct { border-style: solid; border-color: var(--emerald); background: var(--emerald-soft); }
+    .chip-zone.answer-zone.incorrect { border-style: solid; border-color: var(--coral); background: var(--coral-soft); }
+
+    .chip-placeholder { font-size: 0.86rem; color: var(--text-muted); }
+
+    /* Tactile Physical Tiles */
+    .word-chip {
+      font-family: var(--font-en);
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      border-bottom: 3.5px solid #94A3B8;
+      background: #FFFFFF;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .word-chip:hover { border-color: var(--primary-border); border-bottom-color: var(--primary); background: #F8FAFF; }
+    .word-chip:active { transform: translateY(2px); border-bottom-width: 1.5px; }
+    .word-chip.in-answer { background: var(--primary-soft); border-color: var(--primary-border); border-bottom-color: var(--primary); color: #312E81; }
+    .word-chip.hinted-chip { background: #ECFDF5 !important; border-color: #10B981 !important; border-bottom-color: #059669 !important; color: #065F46 !important; }
+
+    .roles-enabled .word-chip[data-role="S"] { background: var(--sky-soft); border-color: var(--sky-border); border-bottom-color: #0284C7; color: #0369A1; }
+    .roles-enabled .word-chip[data-role="V"] { background: var(--orange-soft); border-color: var(--orange-border); border-bottom-color: #EA580C; color: var(--orange-text); }
+    .roles-enabled .word-chip[data-role="O"] { background: var(--emerald-soft); border-color: var(--emerald-border); border-bottom-color: #059669; color: var(--emerald-dark); }
+    .roles-enabled .word-chip[data-role="T"] { background: var(--violet-soft); border-color: var(--violet-border); border-bottom-color: #7C3AED; color: var(--violet); }
+
+    .builder-feedback { margin-top: 16px; padding: 15px 17px; border-radius: var(--radius-md); display: none; }
+    .builder-feedback.visible { display: block; animation: fadeSlide 0.2s var(--ease); }
+    .builder-feedback.correct { background: var(--emerald-soft); border: 1.5px solid var(--emerald-border); color: #065F46; }
+    .builder-feedback.incorrect { background: var(--coral-soft); border: 1.5px solid var(--coral-border); color: #991B1B; }
+    .builder-feedback h4 { margin: 0 0 6px; font-size: 0.98rem; display: flex; align-items: center; gap: 6px; }
+    .builder-feedback p { margin: 4px 0 0; font-size: 0.89rem; line-height: 1.55; }
+
+    /* 12 Tenses Accordions */
+    .tense-group-title { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin: 18px 0 10px; display: flex; align-items: center; gap: 8px; }
+    .tense-group-dot { width: 9px; height: 9px; border-radius: 999px; background: var(--primary); }
+    .tense-group-dot.past { background: var(--amber); }
+    .tense-group-dot.future { background: var(--emerald); }
+
+    .tense-accordion { border: 1.5px solid var(--border); border-radius: var(--radius-md); background: #fff; margin-bottom: 10px; overflow: hidden; }
+    .tense-accordion.open { border-color: var(--primary); box-shadow: 0 4px 14px rgba(79,70,229,0.08); }
+    .tense-acc-head { width: 100%; border: none; background: transparent; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; font-family: inherit; text-align: left; }
+    .tense-acc-head:hover { background: var(--surface-tint); }
+    .tense-acc-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .tense-acc-title { font-size: 0.94rem; font-weight: 700; color: var(--text); }
+    .tense-acc-en { font-family: var(--font-en); font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+    .tense-acc-formula { font-family: ui-monospace, Menlo, monospace; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
+    .tense-acc-body { max-height: 0; overflow: hidden; transition: max-height 0.3s var(--ease); }
+    .tense-accordion.open .tense-acc-body { max-height: 460px; }
+    .tense-acc-inner { padding: 13px 16px 16px; border-top: 1.5px solid var(--border-soft); background: #F8FAFC; display: flex; flex-direction: column; gap: 10px; }
+
+    .f-row { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; margin: 2px 0; }
+    .f-sign { width: 24px; text-align: center; font-weight: 800; font-size: 0.75rem; padding: 2px 0; border-radius: 5px; }
+    .f-sign.pos { background: var(--emerald-soft); color: var(--emerald-dark); }
+    .f-sign.neg { background: var(--coral-soft); color: var(--coral-dark); }
+    .f-sign.que { background: var(--sky-soft); color: #0369A1; }
+    .f-code { font-family: ui-monospace, Menlo, monospace; font-size: 0.8rem; color: var(--text); font-weight: 700; }
+
+    .signal-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .signal-tag { background: var(--amber-soft); color: var(--amber-dark); border: 1px solid var(--amber-border); border-radius: 999px; padding: 2px 9px; font-size: 0.73rem; font-weight: 700; }
+    .example-card { background: #fff; border: 1.5px solid var(--border-soft); border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+
+    /* Popover / Bottom Sheet */
+    .popover-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.3); z-index: 990; }
+    .popover { position: fixed; z-index: 1000; width: min(350px, calc(100vw - 24px)); background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-pop); padding: 16px 18px; display: none; animation: popScale 0.16s var(--ease); }
+    .popover.visible { display: block; }
+    @keyframes popScale { from { opacity: 0; transform: scale(0.96) translateY(4px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .sheet-handle { display: none; width: 40px; height: 4px; border-radius: 999px; background: #CBD5E1; margin: -4px auto 12px; }
+
+    .pop-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .pop-word { font-family: var(--font-en); font-size: 1.15rem; font-weight: 800; color: var(--text); line-height: 1.25; word-break: break-word; }
+    .pop-pos { display: inline-block; margin-top: 4px; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); }
+    .pop-pos.span { background: var(--emerald-soft); color: var(--emerald-dark); }
+    .pop-actions { display: flex; gap: 5px; flex-shrink: 0; }
+    .icon-btn { width: 32px; height: 32px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--surface-tint); color: var(--text-secondary); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .icon-btn:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .icon-btn.saved { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald-dark); }
+    .pop-body ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.9rem; }
+    .pop-body li { margin-bottom: 3px; }
+    .pop-context { background: var(--emerald-soft); border: 1.5px solid var(--emerald-border); border-radius: 10px; padding: 10px 12px; font-size: 0.93rem; font-weight: 700; color: #065F46; margin-top: 4px; }
+    .pop-note { margin-top: 7px; font-size: 0.8rem; color: var(--text-muted); }
+    .pop-foot { margin-top: 12px; padding-top: 9px; border-top: 1px solid var(--border-soft); font-size: 0.74rem; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; }
+
+    /* Modal Notebook */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.45); backdrop-filter: blur(4px); z-index: 1200; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.visible { display: flex; }
+    .modal { width: min(680px, 100%); max-height: 84vh; background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow-pop); display: flex; flex-direction: column; overflow: hidden; }
+    .modal-head { padding: 15px 20px; border-bottom: 1.5px solid var(--border-soft); display: flex; justify-content: space-between; align-items: center; background: var(--surface-tint); }
+    .modal-head h3 { margin: 0; font-size: 1.02rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .modal-tabs { display: flex; gap: 6px; padding: 8px 20px 0; border-bottom: 1.5px solid var(--border-soft); }
+    .modal-tab-btn { border: none; background: transparent; padding: 9px 12px; font-family: inherit; font-size: 0.84rem; font-weight: 700; color: var(--text-secondary); border-bottom: 2.5px solid transparent; cursor: pointer; }
+    .modal-tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .modal-body { padding: 18px 20px; overflow-y: auto; }
+    .note-card { border: 1.5px solid var(--border); border-left: 4px solid var(--primary); border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 10px; background: #fff; }
+    .note-card.review { border-left-color: var(--coral); }
+    .note-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 5px; gap: 8px; flex-wrap: wrap; }
+    .note-card p { margin: 3px 0; font-size: 0.89rem; }
+    .empty-state { text-align: center; padding: 28px 16px; color: var(--text-muted); font-size: 0.9rem; }
+
+    /* Toast */
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px); background: #0F172A; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.22s var(--ease); z-index: 1500; box-shadow: var(--shadow-pop); }
+    .toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 767px) {
+      body { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+      .segmented-tabs { display: none; }
+      .mobile-bottom-bar { display: flex; }
+      .meta-pill.desktop-only { display: none; }
+      .container { padding: 14px 12px 20px; gap: 16px; }
+      .card-body { padding: 15px; }
+      .card-header-strip { padding: 11px 15px; }
+      .reading-area { font-size: 1.07rem; }
+      .fb-compare { grid-template-columns: 1fr; }
+      .toast { bottom: calc(82px + env(safe-area-inset-bottom)); }
+      .brand-prefix { font-size: 0.95rem; }
+      .brand-dtai { font-size: 0.98rem; padding: 2px 7px; }
+      .popover-backdrop.visible { display: block; }
+      .popover { left: 0 !important; right: 0 !important; top: auto !important; bottom: 0 !important; width: 100%; max-height: 75vh; overflow-y: auto; border-radius: 22px 22px 0 0; border-bottom: none; padding: 16px 20px calc(22px + env(safe-area-inset-bottom)); animation: sheetUp 0.25s var(--ease); }
+      .sheet-handle { display: block; }
+      @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Header with "English with dtai" Brand Logo -->
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <div class="brand">
+        <div class="brand-mark">dt</div>
+        <div class="brand-wordmark">
+          <span class="brand-prefix">English with</span>
+          <span class="brand-dtai"><span class="brand-dtai-text">dtai</span></span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <div class="speed-group" title="Tốc độ đọc phát âm">
+          <button type="button" class="speed-btn active" data-speed="1">1.0x</button>
+          <button type="button" class="speed-btn" data-speed="0.75">0.75x</button>
+        </div>
+        <div class="meta-pill streak" title="Chuỗi ngày học liên tiếp">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+          <span id="statStreak">0</span>
+        </div>
+        <div class="meta-pill desktop-only" title="Tiến độ bài mẫu">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span id="statProgress">0/25</span>
+        </div>
+        <button type="button" class="meta-pill notebook-btn" id="openNotebookBtn">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span>Sổ tay</span>
+          <strong id="statNotebookTotal" style="color:var(--primary);">0</strong>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Desktop Pill Segmented Tabs -->
+    <nav class="segmented-tabs" role="tablist">
+      <button type="button" class="seg-tab active" data-tab="tab-reading" role="tab" aria-selected="true">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Luyện Dịch Đoạn Văn
+      </button>
+      <button type="button" class="seg-tab" data-tab="tab-builder" role="tab" aria-selected="false">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        Sắp Xếp Câu &amp; 12 Thì
+      </button>
+    </nav>
+
+    <!-- ===================== TAB 1: READING & TRANSLATION ===================== -->
+    <main id="tab-reading" class="tab-panel active">
+      <!-- Unrestricted Generator + Custom Text Paste Drawer -->
+      <div class="drawer" id="readingDrawer">
+        <button type="button" class="drawer-trigger" data-drawer="readingDrawer">
+          <span style="display:inline-flex;align-items:center;gap:8px;">
+            <span class="header-icon-box"><svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg></span>
+            Tùy chỉnh bài tập, Sinh vô hạn &amp; Tự dán văn bản bất kỳ
+          </span>
+          <svg class="icon icon-sm drawer-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="drawer-body">
+          <div class="drawer-inner">
+            <div class="drawer-row">
+              <div class="field">
+                <label for="pWordRange">Độ dài mỗi câu</label>
+                <select id="pWordRange" class="select-input">
+                  <option value="short">Ngắn (5–8 từ)</option>
+                  <option value="medium" selected>Trung bình (9–13 từ)</option>
+                  <option value="long">Dài (14–20 từ)</option>
+                  <option value="custom">Tùy chỉnh số từ...</option>
+                </select>
+              </div>
+              <div class="field custom-wrap" id="pCustomWordWrap" style="max-width:120px;">
+                <label for="pCustomWordCount">Mục tiêu từ</label>
+                <input type="number" id="pCustomWordCount" class="num-input" min="3" max="40" value="12" />
+              </div>
+              <div class="field" style="max-width:140px;">
+                <label for="pSentenceCount">Số câu (không giới hạn)</label>
+                <input type="number" id="pSentenceCount" class="num-input" min="1" max="30" value="3" />
+              </div>
+              <button type="button" class="btn btn-primary" id="generatePassageBtn">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                Tạo bài ngẫu nhiên vô hạn
+              </button>
+            </div>
+
+            <div class="custom-text-panel">
+              <h4>
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+                Tự dán văn bản tiếng Anh bất kỳ (Custom Text Mode)
+              </h4>
+              <textarea id="customEnInput" class="mini-textarea" placeholder="Dán bài báo, truyện ngắn hoặc đoạn văn tiếng Anh bất kỳ độ dài nào vào đây..."></textarea>
+              <textarea id="customViInput" class="mini-textarea" style="min-height:58px;" placeholder="(Tùy chọn) Dán bản dịch tiếng Việt mẫu để hệ thống chấm điểm từng câu..."></textarea>
+              <div style="display:flex;justify-content:flex-end;">
+                <button type="button" class="btn btn-sky btn-sm" id="applyCustomTextBtn">Áp dụng văn bản này</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categorized 15+ Passage Library -->
+      <div class="library-wrap">
+        <div class="cat-pills" id="categoryFilters"></div>
+        <div class="passage-strip" id="passageList"></div>
+      </div>
+
+      <!-- Block 1: Reading Passage -->
+      <section class="card accent-indigo">
+        <div class="card-header-strip">
+          <div class="card-header-label">
+            <span class="header-icon-box"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+            Đoạn văn tiếng Anh
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span class="soft-badge" id="passageTopic"></span>
+            <span class="soft-badge indigo" id="passageLevel"></span>
+            <button type="button" class="btn btn-secondary btn-sm" id="speakPassageBtn">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Nghe cả bài
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="passage-title-block">
+            <h2 id="passageTitle"></h2>
+            <p id="passageTitleVi"></p>
+          </div>
+
+          <div class="tip-line">
+            <svg class="icon icon-sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span>Chạm <strong>1 từ</strong> để tra nghĩa &amp; lưu sổ tay. Chạm thêm <strong>1 từ cùng câu</strong> để xem nghĩa cả cụm theo ngữ cảnh.</span>
+          </div>
+
+          <div class="reading-area" id="readingText"></div>
+
+          <div class="phrase-strip" id="phraseStripWrap">
+            <span class="phrase-strip-label">Cụm từ nổi bật:</span>
+            <div id="keyPhrasesContainer" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Block 2: Translation Input -->
+      <section class="card accent-sky">
+        <div class="card-header-strip">
+          <div class="card-header-label">
+            <span class="header-icon-box sky"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+            Bản dịch tiếng Việt của bạn
+          </div>
+          <span class="soft-badge" id="sentenceCountBadge"></span>
+        </div>
+        <div class="card-body">
+          <textarea id="translationInput" class="translation-input" placeholder="Nhập bản dịch tiếng Việt của bạn tại đây (đặt dấu chấm cuối mỗi câu để hệ thống chấm chi tiết từng câu)..."></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="checkTranslationBtn">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              Kiểm tra bản dịch
+            </button>
+            <button type="button" class="btn btn-secondary" id="clearTranslationBtn">Xóa nội dung</button>
+            <button type="button" class="btn btn-secondary" id="toggleReferenceBtn">Xem bản dịch mẫu</button>
+          </div>
+          <div id="quickReferenceBox" style="display:none;margin-top:14px;padding:12px 14px;background:#F8FAFC;border:1.5px solid var(--border);border-radius:10px;font-size:0.89rem;">
+            <strong style="display:block;margin-bottom:6px;color:var(--text-secondary);">Gợi ý chuẩn tham khảo:</strong>
+            <div id="quickReferenceText"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Block 3: Grading Results -->
+      <section class="card accent-emerald grading-results" id="gradingResults">
+        <div class="card-header-strip">
+          <div class="card-header-label">
+            <span class="header-icon-box emerald"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+            Kết quả chấm điểm &amp; Đối chiếu từng câu
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="score-hero">
+            <div class="ring-wrap">
+              <svg viewBox="0 0 76 76">
+                <circle class="ring-bg" cx="38" cy="38" r="32"></circle>
+                <circle class="ring-fg" id="scoreRingCircle" cx="38" cy="38" r="32"></circle>
+              </svg>
+              <div class="ring-value" id="overallScoreValue">0%</div>
+            </div>
+            <div>
+              <h3 id="overallScoreTitle" style="margin:0 0 4px;font-size:1rem;">Kết quả đánh giá</h3>
+              <p id="overallScoreDesc" style="margin:0;font-size:0.86rem;color:var(--text-secondary);"></p>
+            </div>
+          </div>
+          <div id="sentenceBreakdown"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== TAB 2: BUILDER & 12 TENSES ===================== -->
+    <main id="tab-builder" class="tab-panel">
+      <div class="sub-tabs" role="tablist">
+        <button type="button" class="sub-tab-btn active" data-subtab="sub-practice">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Luyện sắp xếp câu
+        </button>
+        <button type="button" class="sub-tab-btn" data-subtab="sub-tenses">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          Bảng 12 Thì
+        </button>
+      </div>
+
+      <div id="sub-practice" class="sub-panel active">
+        <div class="drawer" id="builderDrawer">
+          <button type="button" class="drawer-trigger" data-drawer="builderDrawer">
+            <span style="display:inline-flex;align-items:center;gap:8px;">
+              <span class="header-icon-box"><svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg></span>
+              Tùy chỉnh độ dài &amp; Sinh câu ngẫu nhiên
+            </span>
+            <svg class="icon icon-sm drawer-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="drawer-body">
+            <div class="drawer-inner">
+              <div class="drawer-row">
+                <div class="field">
+                  <label for="bTenseSelect">Chọn thì mục tiêu</label>
+                  <select id="bTenseSelect" class="select-input"></select>
+                </div>
+                <div class="field">
+                  <label for="bWordRange">Số từ trong câu</label>
+                  <select id="bWordRange" class="select-input">
+                    <option value="short">Ngắn (5–8 từ)</option>
+                    <option value="medium" selected>Trung bình (9–13 từ)</option>
+                    <option value="long">Dài (14–20 từ)</option>
+                    <option value="custom">Tùy chỉnh...</option>
+                  </select>
+                </div>
+                <div class="field custom-wrap" id="bCustomWordWrap" style="max-width:110px;">
+                  <label for="bCustomWordCount">Mục tiêu</label>
+                  <input type="number" id="bCustomWordCount" class="num-input" min="4" max="30" value="10" />
+                </div>
+                <button type="button" class="btn btn-primary" id="generateSentenceBtn">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                  Tạo câu ngẫu nhiên
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="card accent-indigo">
+          <div class="card-header-strip">
+            <div class="card-header-label">
+              <span class="header-icon-box"><svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+              Bài tập sắp xếp câu
+            </div>
+            <span class="soft-badge indigo" id="exerciseCounter"></span>
+          </div>
+          <div class="card-body">
+            <div class="filter-pills" id="tenseFilters"></div>
+            <div class="exercise-nav"><div class="ex-dots" id="exerciseDots"></div></div>
+
+            <div class="prompt-card">
+              <div class="tense-lock-pill" id="tenseQuizBadge"></div>
+              <div class="prompt-vi" id="builderPromptVi"></div>
+              <div class="hint-box step1" id="hintBoxStep1"></div>
+              <div class="hint-box step2" id="hintBoxStep2"></div>
+              <div class="hint-box step3" id="hintBoxStep3"></div>
+            </div>
+
+            <div class="role-bar">
+              <label class="role-toggle">
+                <input type="checkbox" id="toggleRoleColors" />
+                <span>Tô màu vai trò từ (S – V – O – Time)</span>
+              </label>
+              <div class="role-legend">
+                <span class="legend-dot S">S Chủ ngữ</span>
+                <span class="legend-dot V">V Động từ</span>
+                <span class="legend-dot O">O Tân ngữ</span>
+                <span class="legend-dot T">Time</span>
+              </div>
+            </div>
+
+            <div id="builderZonesWrap">
+              <div class="zone-label">Câu trả lời của bạn</div>
+              <div class="chip-zone answer-zone" id="answerZone"></div>
+              <div class="zone-label">Kho từ xáo trộn</div>
+              <div class="chip-zone" id="wordPoolZone"></div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="checkOrderBtn">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                Kiểm tra
+              </button>
+              <button type="button" class="btn btn-amber" id="hintBtn">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2v.3h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>
+                Gợi ý
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="shufflePoolBtn">Trộn</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="resetOrderBtn">Làm lại</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="speakBuilderBtn">Nghe câu</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="nextExerciseBtn" style="margin-left:auto;">Câu tiếp →</button>
+            </div>
+
+            <div class="builder-feedback" id="builderFeedback"></div>
+          </div>
+        </section>
+      </div>
+
+      <div id="sub-tenses" class="sub-panel">
+        <section class="card accent-violet">
+          <div class="card-header-strip">
+            <div class="card-header-label">
+              <span class="header-icon-box violet"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
+              Bảng Tổng Hợp 12 Thì Tiếng Anh
+            </div>
+          </div>
+          <div class="card-body">
+            <p style="margin:0 0 10px;font-size:0.87rem;color:var(--text-secondary);">Nhấn vào từng thì để xem công thức (+ / − / ?), dấu hiệu nhận biết và nghe ví dụ phát âm.</p>
+            <div id="tensesLibraryContainer"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-bar" aria-label="Điều hướng chính">
+    <button type="button" class="mob-tab-btn active" data-mob-action="reading">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span>Dịch bài</span>
+    </button>
+    <button type="button" class="mob-tab-btn" data-mob-action="builder">
+      <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Xếp câu</span>
+    </button>
+    <button type="button" class="mob-tab-btn" data-mob-action="tenses">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      <span>12 Thì</span>
+    </button>
+    <button type="button" class="mob-tab-btn" data-mob-action="notebook">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      <span>Sổ tay</span>
+    </button>
+  </nav>
+
+  <!-- Popover / Mobile Bottom Sheet -->
+  <div class="popover-backdrop" id="popoverBackdrop"></div>
+  <div class="popover" id="wordPopover" role="dialog" aria-live="polite">
+    <div class="sheet-handle"></div>
+    <div class="pop-head">
+      <div>
+        <div class="pop-word" id="popoverWord"></div>
+        <span class="pop-pos" id="popoverPos"></span>
+      </div>
+      <div class="pop-actions">
+        <button type="button" class="icon-btn" id="popoverSaveVocabBtn" title="Lưu từ vựng">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="popoverSpeakBtn" title="Nghe phát âm">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="popoverCloseBtn" title="Đóng">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="pop-body" id="popoverBody"></div>
+    <div class="pop-foot">
+      <span id="popoverHint">Chạm thêm 1 từ cùng câu để dịch cụm</span>
+      <span id="popoverModeTag" style="font-weight:700;color:var(--primary);">Từ đơn</span>
+    </div>
+  </div>
+
+  <!-- Notebook Modal -->
+  <div class="modal-backdrop" id="notebookModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3>
+          <svg class="icon" style="color:var(--primary);" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          Sổ tay học tập cá nhân
+        </h3>
+        <button type="button" class="icon-btn" id="closeNotebookBtn">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-tabs">
+        <button type="button" class="modal-tab-btn active" data-mtab="vocab">Từ vựng đã lưu (<span id="modalVocabCount">0</span>)</button>
+        <button type="button" class="modal-tab-btn" data-mtab="sentences">Câu dịch cần lưu ý (<span id="modalSentenceCount">0</span>)</button>
+      </div>
+      <div class="modal-body" id="notebookModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SVG = {
+      speaker: `<svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`,
+      bookmark: `<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`,
+      check: `<svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>`,
+      xCircle: `<svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`,
+      lock: `<svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+      tag: `<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>`,
+      bulb: `<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2v.3h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>`,
+      chevron: `<svg class="icon icon-sm drawer-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>`
+    };
+
+    /* 12 Tenses Data */
+    const TENSES_12 = [
+      { key: "present_simple", group: "present", vi: "Hiện tại đơn", en: "Present Simple",
+        usage: "Thói quen lặp lại, sự thật hiển nhiên, lịch trình cố định.",
+        pos: "S + V(s/es) + O", neg: "S + do/does + not + V + O", que: "Do/Does + S + V + O?",
+        signals: ["always", "usually", "often", "sometimes", "every day", "on weekends"],
+        exEn: "She usually drinks green tea every morning.", exVi: "Cô ấy thường uống trà xanh mỗi sáng." },
+      { key: "present_continuous", group: "present", vi: "Hiện tại tiếp diễn", en: "Present Continuous",
+        usage: "Hành động đang diễn ra ngay tại thời điểm nói.",
+        pos: "S + am/is/are + V-ing + O", neg: "S + am/is/are + not + V-ing", que: "Am/Is/Are + S + V-ing?",
+        signals: ["now", "right now", "at the moment", "Look!", "Listen!"],
+        exEn: "I am reading an interesting book right now.", exVi: "Tôi đang đọc một cuốn sách thú vị ngay lúc này." },
+      { key: "present_perfect", group: "present", vi: "Hiện tại hoàn thành", en: "Present Perfect",
+        usage: "Hành động bắt đầu trong quá khứ kéo dài tới hiện tại hoặc vừa xảy ra.",
+        pos: "S + have/has + V3/V-ed + O", neg: "S + have/has + not + V3/V-ed", que: "Have/Has + S + V3/V-ed?",
+        signals: ["since", "for", "already", "yet", "just", "recently"],
+        exEn: "They have lived in this city for five years.", exVi: "Họ đã sống ở thành phố này được năm năm." },
+      { key: "present_perfect_continuous", group: "present", vi: "Hiện tại hoàn thành tiếp diễn", en: "Present Perfect Continuous",
+        usage: "Nhấn mạnh tính liên tục và độ dài thời gian của hành động kéo dài đến hiện tại.",
+        pos: "S + have/has + been + V-ing", neg: "S + have/has + not + been + V-ing", que: "Have/Has + S + been + V-ing?",
+        signals: ["for + khoảng thời gian", "since + mốc", "all morning", "all day"],
+        exEn: "We have been studying English for two hours.", exVi: "Chúng tôi đã học tiếng Anh liên tục suốt hai giờ qua." },
+      { key: "past_simple", group: "past", vi: "Quá khứ đơn", en: "Past Simple",
+        usage: "Hành động đã xảy ra và kết thúc hoàn toàn trong quá khứ.",
+        pos: "S + V2/V-ed + O", neg: "S + did + not + V + O", que: "Did + S + V + O?",
+        signals: ["yesterday", "last night", "last Sunday", "two days ago", "in 2020"],
+        exEn: "We visited our grandparents last Sunday.", exVi: "Chúng tôi đã thăm ông bà vào Chủ nhật tuần trước." },
+      { key: "past_continuous", group: "past", vi: "Quá khứ tiếp diễn", en: "Past Continuous",
+        usage: "Hành động đang diễn ra tại một thời điểm cụ thể trong quá khứ.",
+        pos: "S + was/were + V-ing + O", neg: "S + was/were + not + V-ing", que: "Was/Were + S + V-ing?",
+        signals: ["at 8 last night", "at this time yesterday", "when", "while"],
+        exEn: "She was cooking dinner at eight last night.", exVi: "Cô ấy đang nấu bữa tối lúc tám giờ tối qua." },
+      { key: "past_perfect", group: "past", vi: "Quá khứ hoàn thành", en: "Past Perfect",
+        usage: "Hành động hoàn tất trước một hành động hoặc mốc thời gian khác trong quá khứ.",
+        pos: "S + had + V3/V-ed + O", neg: "S + had + not + V3/V-ed", que: "Had + S + V3/V-ed?",
+        signals: ["before", "after", "by the time", "already"],
+        exEn: "He had finished his work before dinner yesterday.", exVi: "Anh ấy đã hoàn thành công việc trước bữa tối hôm qua." },
+      { key: "past_perfect_continuous", group: "past", vi: "Quá khứ hoàn thành tiếp diễn", en: "Past Perfect Continuous",
+        usage: "Nhấn mạnh quá trình liên tục trước một mốc trong quá khứ.",
+        pos: "S + had + been + V-ing", neg: "S + had + not + been + V-ing", que: "Had + S + been + V-ing?",
+        signals: ["for ... before", "since ... before", "until then"],
+        exEn: "They had been waiting for an hour before the bus came.", exVi: "Họ đã chờ suốt một giờ trước khi xe buýt đến." },
+      { key: "future_simple", group: "future", vi: "Tương lai đơn", en: "Future Simple",
+        usage: "Quyết định tức thời, lời hứa hoặc dự đoán trong tương lai.",
+        pos: "S + will + V + O", neg: "S + will + not + V", que: "Will + S + V + O?",
+        signals: ["tomorrow", "next week", "next year", "soon", "I think"],
+        exEn: "I will call you tomorrow morning.", exVi: "Tôi sẽ gọi cho bạn vào sáng mai." },
+      { key: "future_continuous", group: "future", vi: "Tương lai tiếp diễn", en: "Future Continuous",
+        usage: "Hành động sẽ đang diễn ra tại một thời điểm cụ thể trong tương lai.",
+        pos: "S + will + be + V-ing", neg: "S + will + not + be + V-ing", que: "Will + S + be + V-ing?",
+        signals: ["at this time tomorrow", "at 9 am tomorrow", "tomorrow evening"],
+        exEn: "We will be traveling at nine tomorrow morning.", exVi: "Chúng tôi sẽ đang trên đường đi lúc chín giờ sáng mai." },
+      { key: "future_perfect", group: "future", vi: "Tương lai hoàn thành", en: "Future Perfect",
+        usage: "Hành động sẽ hoàn tất trước một mốc thời gian trong tương lai.",
+        pos: "S + will + have + V3/V-ed", neg: "S + will + not + have + V3/V-ed", que: "Will + S + have + V3/V-ed?",
+        signals: ["by tomorrow", "by next Monday", "by the end of"],
+        exEn: "She will have finished the report by next Monday.", exVi: "Cô ấy sẽ hoàn thành báo cáo trước thứ Hai tới." },
+      { key: "future_perfect_continuous", group: "future", vi: "Tương lai hoàn thành tiếp diễn", en: "Future Perfect Continuous",
+        usage: "Nhấn mạnh khoảng thời gian liên tục tính đến một mốc trong tương lai.",
+        pos: "S + will + have + been + V-ing", neg: "S + will + not + have + been + V-ing", que: "Will + S + have + been + V-ing?",
+        signals: ["for ... by", "by next year ... for"],
+        exEn: "By June, I will have been working here for two years.", exVi: "Tính đến tháng Sáu, tôi sẽ làm việc ở đây được đúng hai năm." }
+    ];
+    const TENSE_MAP = Object.fromEntries(TENSES_12.map(t => [t.key, t]));
+
+    /* Rich Shared Dictionary for Built-in, Generated & Custom Pasted Texts */
+    const GLOBAL_DICT = {
+      i: { pos: "Đại từ", meanings: ["tôi", "mình"] }, you: { pos: "Đại từ", meanings: ["bạn", "các bạn"] },
+      we: { pos: "Đại từ", meanings: ["chúng tôi", "chúng ta"] }, they: { pos: "Đại từ", meanings: ["họ", "chúng"] },
+      he: { pos: "Đại từ", meanings: ["anh ấy", "ông ấy"] }, she: { pos: "Đại từ", meanings: ["cô ấy", "bà ấy"] },
+      it: { pos: "Đại từ", meanings: ["nó"] }, my: { pos: "Tính từ sở hữu", meanings: ["của tôi"] },
+      your: { pos: "Tính từ sở hữu", meanings: ["của bạn"] }, our: { pos: "Tính từ sở hữu", meanings: ["của chúng tôi"] },
+      their: { pos: "Tính từ sở hữu", meanings: ["của họ"] }, his: { pos: "Tính từ sở hữu", meanings: ["của anh ấy"] },
+      her: { pos: "Tính từ sở hữu", meanings: ["của cô ấy"] }, a: { pos: "Mạo từ", meanings: ["một"] },
+      an: { pos: "Mạo từ", meanings: ["một (trước nguyên âm)"] }, the: { pos: "Mạo từ", meanings: ["(chỉ đối tượng xác định)"] },
+      this: { pos: "Từ chỉ định", meanings: ["này"] }, these: { pos: "Từ chỉ định", meanings: ["những ... này"] },
+      that: { pos: "Từ chỉ định", meanings: ["đó", "rằng"] }, and: { pos: "Liên từ", meanings: ["và"] },
+      but: { pos: "Liên từ", meanings: ["nhưng"] }, or: { pos: "Liên từ", meanings: ["hoặc"] },
+      because: { pos: "Liên từ", meanings: ["bởi vì"] }, while: { pos: "Liên từ", meanings: ["trong khi"] },
+      when: { pos: "Liên từ", meanings: ["khi", "lúc"] }, before: { pos: "Giới/Liên từ", meanings: ["trước khi"] },
+      after: { pos: "Giới từ", meanings: ["sau", "sau khi"] }, in: { pos: "Giới từ", meanings: ["trong", "vào"] },
+      on: { pos: "Giới từ", meanings: ["trên", "vào"] }, at: { pos: "Giới từ", meanings: ["tại", "lúc"] },
+      to: { pos: "Giới từ", meanings: ["để", "tới"] }, for: { pos: "Giới từ", meanings: ["cho", "vì", "trong khoảng"] },
+      with: { pos: "Giới từ", meanings: ["với", "bằng"] }, from: { pos: "Giới từ", meanings: ["từ"] },
+      of: { pos: "Giới từ", meanings: ["của"] }, by: { pos: "Giới từ", meanings: ["bởi", "trước", "tính đến"] },
+      near: { pos: "Giới từ", meanings: ["gần"] }, behind: { pos: "Giới từ", meanings: ["phía sau"] },
+      along: { pos: "Giới từ", meanings: ["dọc theo"] }, into: { pos: "Giới từ", meanings: ["thành", "vào trong"] },
+      over: { pos: "Giới từ", meanings: ["qua", "trong suốt"] }, about: { pos: "Giới từ", meanings: ["về", "khoảng"] },
+      is: { pos: "To be", meanings: ["là", "thì", "đang"] }, am: { pos: "To be", meanings: ["là", "đang"] },
+      are: { pos: "To be", meanings: ["là", "thì", "đang"] }, was: { pos: "To be (QK)", meanings: ["đã là", "đã đang"] },
+      were: { pos: "To be (QK)", meanings: ["đã là", "đã đang"] }, be: { pos: "Động từ", meanings: ["thì", "là", "sẽ đang"] },
+      been: { pos: "Phân từ II", meanings: ["đã và đang"] }, have: { pos: "Trợ/Động từ", meanings: ["có", "đã (HTHT)"] },
+      has: { pos: "Trợ/Động từ", meanings: ["có", "đã (HTHT)"] }, had: { pos: "Trợ/Động từ (QK)", meanings: ["đã có", "đã"] },
+      do: { pos: "Trợ/Động từ", meanings: ["làm", "(trợ động từ)"] }, does: { pos: "Trợ/Động từ", meanings: ["làm"] },
+      did: { pos: "Trợ/Động từ (QK)", meanings: ["đã làm"] }, will: { pos: "Trợ động từ (TL)", meanings: ["sẽ"] },
+      can: { pos: "Modal Verb", meanings: ["có thể"] }, should: { pos: "Modal Verb", meanings: ["nên"] },
+      not: { pos: "Phủ định", meanings: ["không"] }, also: { pos: "Trạng từ", meanings: ["cũng"] },
+      often: { pos: "Trạng từ", meanings: ["thường xuyên"] }, usually: { pos: "Trạng từ", meanings: ["thường"] },
+      always: { pos: "Trạng từ", meanings: ["luôn luôn"] }, every: { pos: "Từ hạn định", meanings: ["mỗi", "mọi"] },
+      many: { pos: "Từ hạn định", meanings: ["nhiều"] }, more: { pos: "Từ hạn định", meanings: ["thêm", "nhiều hơn"] },
+      now: { pos: "Trạng từ", meanings: ["bây giờ"] }, right: { pos: "Trạng từ", meanings: ["ngay", "đúng"] },
+      today: { pos: "Trạng từ", meanings: ["hôm nay"] }, tomorrow: { pos: "Trạng từ", meanings: ["ngày mai"] },
+      yesterday: { pos: "Trạng từ", meanings: ["hôm qua"] }, recently: { pos: "Trạng từ", meanings: ["gần đây"] },
+      carefully: { pos: "Trạng từ", meanings: ["cẩn thận"] }, gradually: { pos: "Trạng từ", meanings: ["dần dần"] },
+      however: { pos: "Liên từ", meanings: ["tuy nhiên"] }, early: { pos: "Trạng từ", meanings: ["sớm"] },
+      morning: { pos: "Danh từ", meanings: ["buổi sáng"] }, afternoon: { pos: "Danh từ", meanings: ["buổi chiều"] },
+      evening: { pos: "Danh từ", meanings: ["buổi tối"] }, night: { pos: "Danh từ", meanings: ["đêm", "tối"] },
+      day: { pos: "Danh từ", meanings: ["ngày"] }, week: { pos: "Danh từ", meanings: ["tuần"] },
+      weekend: { pos: "Danh từ", meanings: ["cuối tuần"] }, time: { pos: "Danh từ", meanings: ["thời gian"] },
+      work: { pos: "Danh/Động từ", meanings: ["công việc", "làm việc"] }, home: { pos: "Danh từ", meanings: ["nhà", "tổ ấm"] },
+      family: { pos: "Danh từ", meanings: ["gia đình"] }, people: { pos: "Danh từ", meanings: ["mọi người"] },
+      friends: { pos: "Danh từ", meanings: ["bạn bè"] }, tea: { pos: "Danh từ", meanings: ["trà"] },
+      coffee: { pos: "Danh từ", meanings: ["cà phê"] }, books: { pos: "Danh từ", meanings: ["sách"] },
+      book: { pos: "Danh từ", meanings: ["cuốn sách"] }, smart: { pos: "Tính từ", meanings: ["thông minh"] },
+      modern: { pos: "Tính từ", meanings: ["hiện đại"] }, homes: { pos: "Danh từ", meanings: ["những ngôi nhà"] },
+      help: { pos: "Động từ", meanings: ["giúp đỡ", "hỗ trợ"] }, families: { pos: "Danh từ", meanings: ["các gia đình"] },
+      save: { pos: "Động từ", meanings: ["tiết kiệm", "lưu"] }, energy: { pos: "Danh từ", meanings: ["năng lượng"] },
+      control: { pos: "Động từ", meanings: ["điều khiển"] }, lights: { pos: "Danh từ", meanings: ["đèn chiếu sáng"] },
+      heaters: { pos: "Danh từ", meanings: ["máy sưởi"] }, speakers: { pos: "Danh từ", meanings: ["loa"] },
+      simple: { pos: "Tính từ", meanings: ["đơn giản"] }, voice: { pos: "Danh từ", meanings: ["giọng nói"] },
+      commands: { pos: "Danh từ", meanings: ["câu lệnh"] }, users: { pos: "Danh từ", meanings: ["người dùng"] },
+      protect: { pos: "Động từ", meanings: ["bảo vệ"] }, personal: { pos: "Tính từ", meanings: ["cá nhân"] },
+      data: { pos: "Danh từ", meanings: ["dữ liệu"] }, read: { pos: "Động từ", meanings: ["đọc"] },
+      reads: { pos: "Động từ", meanings: ["đọc"] }, reading: { pos: "V-ing", meanings: ["đang đọc", "việc đọc"] },
+      drink: { pos: "Động từ", meanings: ["uống"] }, drinks: { pos: "Động từ", meanings: ["uống"] },
+      drinking: { pos: "V-ing", meanings: ["đang uống"] }, drank: { pos: "V2", meanings: ["đã uống"] },
+      drunk: { pos: "V3", meanings: ["đã uống"] }, cook: { pos: "Động từ", meanings: ["nấu ăn"] },
+      cooks: { pos: "Động từ", meanings: ["nấu"] }, cooking: { pos: "V-ing", meanings: ["đang nấu"] },
+      cooked: { pos: "V2/V3", meanings: ["đã nấu"] }, study: { pos: "Động từ", meanings: ["học"] },
+      studies: { pos: "Động từ", meanings: ["học"] }, studying: { pos: "V-ing", meanings: ["đang học"] },
+      studied: { pos: "V2/V3", meanings: ["đã học"] }, water: { pos: "Danh/Động từ", meanings: ["nước", "tưới cây"] },
+      waters: { pos: "Động từ", meanings: ["tưới cây"] }, watering: { pos: "V-ing", meanings: ["đang tưới"] },
+      watered: { pos: "V2/V3", meanings: ["đã tưới"] }, write: { pos: "Động từ", meanings: ["viết"] },
+      writes: { pos: "Động từ", meanings: ["viết"] }, writing: { pos: "V-ing", meanings: ["đang viết"] },
+      wrote: { pos: "V2", meanings: ["đã viết"] }, written: { pos: "V3", meanings: ["đã viết"] },
+      visit: { pos: "Động từ", meanings: ["thăm"] }, visits: { pos: "Động từ", meanings: ["thăm"] },
+      visiting: { pos: "V-ing", meanings: ["đang thăm"] }, visited: { pos: "V2/V3", meanings: ["đã thăm"] },
+      clean: { pos: "Động/Tính từ", meanings: ["dọn dẹp", "sạch sẽ"] }, cleans: { pos: "Động từ", meanings: ["dọn dẹp"] },
+      cleaning: { pos: "V-ing", meanings: ["đang dọn"] }, cleaned: { pos: "V2/V3", meanings: ["đã dọn"] },
+      english: { pos: "Danh/Tính từ", meanings: ["tiếng Anh"] }, useful: { pos: "Tính từ", meanings: ["hữu ích"] },
+      warm: { pos: "Tính từ", meanings: ["ấm áp", "ấm nóng"] }, fresh: { pos: "Tính từ", meanings: ["tươi ngon", "trong lành"] },
+      green: { pos: "Tính từ", meanings: ["xanh lá"] }, healthy: { pos: "Tính từ", meanings: ["lành mạnh"] },
+      delicious: { pos: "Tính từ", meanings: ["ngon miệng"] }, meals: { pos: "Danh từ", meanings: ["bữa ăn"] },
+      new: { pos: "Tính từ", meanings: ["mới"] }, words: { pos: "Danh từ", meanings: ["từ vựng"] },
+      daily: { pos: "Tính từ", meanings: ["hằng ngày"] }, phrases: { pos: "Danh từ", meanings: ["cụm từ"] },
+      plants: { pos: "Danh từ", meanings: ["cây trồng"] }, small: { pos: "Tính từ", meanings: ["nhỏ"] },
+      garden: { pos: "Danh từ", meanings: ["khu vườn"] }, short: { pos: "Tính từ", meanings: ["ngắn"] },
+      notes: { pos: "Danh từ", meanings: ["ghi chú"] }, helpful: { pos: "Tính từ", meanings: ["bổ ích"] },
+      park: { pos: "Danh từ", meanings: ["công viên"] }, peaceful: { pos: "Tính từ", meanings: ["yên bình"] },
+      local: { pos: "Tính từ", meanings: ["địa phương"] }, room: { pos: "Danh từ", meanings: ["căn phòng"] },
+      bright: { pos: "Tính từ", meanings: ["sáng sủa"] }, living: { pos: "Tính từ", meanings: ["sinh hoạt"] },
+      quiet: { pos: "Tính từ", meanings: ["yên tĩnh"] }, library: { pos: "Danh từ", meanings: ["thư viện"] },
+      sunny: { pos: "Tính từ", meanings: ["đầy nắng"] }, balcony: { pos: "Danh từ", meanings: ["ban công"] },
+      kitchen: { pos: "Danh từ", meanings: ["nhà bếp"] }, wooden: { pos: "Tính từ", meanings: ["bằng gỗ"] },
+      desk: { pos: "Danh từ", meanings: ["bàn học"] }, house: { pos: "Danh từ", meanings: ["ngôi nhà"] },
+      blue: { pos: "Tính từ", meanings: ["màu xanh dương"] }, notebook: { pos: "Danh từ", meanings: ["quyển sổ"] },
+      river: { pos: "Danh từ", meanings: ["dòng sông"] }, great: { pos: "Tính từ", meanings: ["lớn", "tuyệt vời"] },
+      care: { pos: "Danh từ", meanings: ["sự cẩn thận"] }, market: { pos: "Danh từ", meanings: ["khu chợ"] },
+      lively: { pos: "Tính từ", meanings: ["nhộn nhịp"] }, colorful: { pos: "Tính từ", meanings: ["đầy màu sắc"] },
+      vendors: { pos: "Danh từ", meanings: ["người bán hàng"] }, arrange: { pos: "Động từ", meanings: ["bày biện"] },
+      vegetables: { pos: "Danh từ", meanings: ["rau củ"] }, tropical: { pos: "Tính từ", meanings: ["nhiệt đới"] },
+      fruits: { pos: "Danh từ", meanings: ["trái cây"] }, noodles: { pos: "Danh từ", meanings: ["mì", "phở"] },
+      tables: { pos: "Danh từ", meanings: ["những chiếc bàn"] }, travelers: { pos: "Danh từ", meanings: ["du khách"] },
+      love: { pos: "Động từ", meanings: ["yêu thích"] }, chatting: { pos: "V-ing", meanings: ["trò chuyện"] },
+      friendly: { pos: "Tính từ", meanings: ["thân thiện"] }, sellers: { pos: "Danh từ", meanings: ["người bán"] },
+      tasting: { pos: "V-ing", meanings: ["thưởng thức"] }, traditional: { pos: "Tính từ", meanings: ["truyền thống"] },
+      snacks: { pos: "Danh từ", meanings: ["món ăn vặt"] }, sister: { pos: "Danh từ", meanings: ["chị/em gái"] },
+      teacher: { pos: "Danh từ", meanings: ["giáo viên"] }, students: { pos: "Danh từ", meanings: ["học sinh"] },
+      email: { pos: "Danh từ", meanings: ["thư điện tử"] }, emails: { pos: "Danh từ", meanings: ["các thư điện tử"] },
+      meeting: { pos: "Danh từ", meanings: ["cuộc họp"] }, project: { pos: "Danh từ", meanings: ["dự án"] },
+      team: { pos: "Danh từ", meanings: ["đội nhóm"] }, city: { pos: "Danh từ", meanings: ["thành phố"] },
+      train: { pos: "Danh từ", meanings: ["tàu hỏa"] }, bus: { pos: "Danh từ", meanings: ["xe buýt"] },
+      airport: { pos: "Danh từ", meanings: ["sân bay"] }, hotel: { pos: "Danh từ", meanings: ["khách sạn"] },
+      trip: { pos: "Danh từ", meanings: ["chuyến đi"] }, weather: { pos: "Danh từ", meanings: ["thời tiết"] },
+      rain: { pos: "Danh/Động từ", meanings: ["mưa"] }, sunshine: { pos: "Danh từ", meanings: ["ánh nắng"] },
+      music: { pos: "Danh từ", meanings: ["âm nhạc"] }, phone: { pos: "Danh từ", meanings: ["điện thoại"] },
+      internet: { pos: "Danh từ", meanings: ["mạng Internet"] }, language: { pos: "Danh từ", meanings: ["ngôn ngữ"] },
+      habit: { pos: "Danh từ", meanings: ["thói quen"] }, health: { pos: "Danh từ", meanings: ["sức khỏe"] },
+      stress: { pos: "Danh từ", meanings: ["căng thẳng"] }, sleep: { pos: "Danh/Động từ", meanings: ["giấc ngủ", "ngủ"] },
+      improve: { pos: "Động từ", meanings: ["cải thiện"] }, build: { pos: "Động từ", meanings: ["xây dựng"] },
+      create: { pos: "Động từ", meanings: ["tạo ra"] }, learn: { pos: "Động từ", meanings: ["học hỏi"] },
+      learning: { pos: "Gerund", meanings: ["việc học"] }, practice: { pos: "Danh/Động từ", meanings: ["luyện tập"] },
+      goal: { pos: "Danh từ", meanings: ["mục tiêu"] }, goals: { pos: "Danh từ", meanings: ["các mục tiêu"] },
+      success: { pos: "Danh từ", meanings: ["thành công"] }, effort: { pos: "Danh từ", meanings: ["nỗ lực"] },
+      last: { pos: "Tính từ", meanings: ["trước"] }, next: { pos: "Tính từ", meanings: ["tới", "tiếp theo"] },
+      two: { pos: "Số từ", meanings: ["hai"] }, three: { pos: "Số từ", meanings: ["ba"] },
+      eight: { pos: "Số từ", meanings: ["tám"] }, nine: { pos: "Số từ", meanings: ["chín"] },
+      hours: { pos: "Danh từ", meanings: ["giờ"] }, months: { pos: "Danh từ", meanings: ["tháng"] },
+      dinner: { pos: "Danh từ", meanings: ["bữa tối"] }, lunch: { pos: "Danh từ", meanings: ["bữa trưa"] },
+      arrived: { pos: "V2", meanings: ["đã đến"] }, noon: { pos: "Danh từ", meanings: ["buổi trưa"] },
+      monday: { pos: "Danh từ riêng", meanings: ["thứ Hai"] }, end: { pos: "Danh từ", meanings: ["cuối"] },
+      all: { pos: "Từ hạn định", meanings: ["cả", "tất cả"] }, vocabulary: { pos: "Danh từ", meanings: ["từ vựng"] },
+      relax: { pos: "Động từ", meanings: ["thư giãn"] }, whole: { pos: "Tính từ", meanings: ["cả", "toàn bộ"] },
+      speak: { pos: "Động từ", meanings: ["nói"] }, confidently: { pos: "Trạng từ", meanings: ["tự tin"] },
+      keep: { pos: "Động từ", meanings: ["giữ"] }, them: { pos: "Đại từ", meanings: ["chúng"] },
+      remember: { pos: "Động từ", meanings: ["ghi nhớ"] }, key: { pos: "Tính từ", meanings: ["chính", "chủ chốt"] },
+      ideas: { pos: "Danh từ", meanings: ["ý tưởng"] }, enjoy: { pos: "Động từ", meanings: ["tận hưởng"] },
+      air: { pos: "Danh từ", meanings: ["không khí"] }, tidy: { pos: "Tính từ", meanings: ["gọn gàng"] }
+    };
+
+    function smartLookup(rawWord, passageDict) {
+      const w = rawWord.toLowerCase().replace(/[^a-z0-9'-]/g, "");
+      if (passageDict && passageDict[w]) return passageDict[w];
+      if (GLOBAL_DICT[w]) return GLOBAL_DICT[w];
+      // Morphological fallback for custom pasted text
+      if (w.endsWith("ing") && w.length > 5) {
+        const stem = w.slice(0, -3);
+        if (GLOBAL_DICT[stem]) return { pos: "V-ing / Danh động từ", meanings: [`đang ${GLOBAL_DICT[stem].meanings[0]}`, `việc ${GLOBAL_DICT[stem].meanings[0]}`] };
+      }
+      if (w.endsWith("ed") && w.length > 4) {
+        const stem = w.slice(0, -2);
+        if (GLOBAL_DICT[stem]) return { pos: "Động từ (V2/V3)", meanings: [`đã ${GLOBAL_DICT[stem].meanings[0]}`] };
+      }
+      if (w.endsWith("s") && w.length > 3) {
+        const stem = w.slice(0, -1);
+        if (GLOBAL_DICT[stem]) return { pos: GLOBAL_DICT[stem].pos + " (số nhiều / ngôi 3)", meanings: GLOBAL_DICT[stem].meanings };
+      }
+      return { pos: "Từ vựng", meanings: ["Chưa có trong từ điển offline — xem ngữ cảnh cả câu bên cạnh."] };
+    }
+
+    /* 15 Diverse Built-in Passages across 6 Categories */
+    const BUILTIN_PASSAGES = [
+      { id: "p1", category: "Đời sống", title: "Morning Coffee Ritual", titleVi: "Thói quen uống cà phê sáng", level: "A1–A2",
+        sentences: [
+          { en: "I usually wake up at six and make a warm cup of coffee.", vi: "Tôi thường thức dậy lúc sáu giờ và pha một tách cà phê ấm." },
+          { en: "The quiet morning helps me plan my day with a clear mind.", vi: "Buổi sáng yên tĩnh giúp tôi lên kế hoạch cho cả ngày với tâm trí tỉnh táo." },
+          { en: "After breakfast, I feel ready for new challenges.", vi: "Sau bữa sáng, tôi cảm thấy sẵn sàng cho những thử thách mới." }
+        ], phrases: [{ sentenceIndex: 0, start: 1, end: 4, text: "usually wake up", vi: "thường thức dậy", note: "wake up là cụm động từ." }, { sentenceIndex: 1, start: 9, end: 11, text: "a clear mind", vi: "tâm trí tỉnh táo", note: "Trạng thái đầu óc minh mẫn." }] },
+      { id: "p2", category: "Đời sống", title: "The Power of Short Walks", titleVi: "Sức mạnh của những chuyến đi bộ ngắn", level: "B1",
+        sentences: [
+          { en: "Taking a short walk after lunch can improve your mood and focus.", vi: "Đi bộ ngắn sau bữa trưa có thể cải thiện tâm trạng và sự tập trung của bạn." },
+          { en: "Even fifteen minutes of gentle movement reduces stress and boosts creativity.", vi: "Ngay cả mười lăm phút vận động nhẹ nhàng cũng giảm căng thẳng và tăng sáng tạo." },
+          { en: "You do not need expensive equipment to build this healthy habit.", vi: "Bạn không cần thiết bị đắt tiền để xây dựng thói quen lành mạnh này." }
+        ], phrases: [{ sentenceIndex: 0, start: 0, end: 3, text: "Taking a short walk", vi: "đi bộ một quãng ngắn", note: "Cụm danh động từ làm chủ ngữ." }, { sentenceIndex: 2, start: 8, end: 10, text: "this healthy habit", vi: "thói quen lành mạnh này", note: "Collocation sức khỏe." }] },
+      { id: "p3", category: "Đời sống", title: "Cooking Dinner Together", titleVi: "Cùng nhau nấu bữa tối", level: "A2",
+        sentences: [
+          { en: "Every Friday evening, my family cooks a simple dinner together.", vi: "Mỗi tối thứ Sáu, gia đình tôi cùng nhau nấu một bữa tối đơn giản." },
+          { en: "My mother washes fresh vegetables while my brother slices warm bread.", vi: "Mẹ tôi rửa rau tươi trong khi anh trai tôi cắt bánh mì ấm." },
+          { en: "We share funny stories around the table after a busy week.", vi: "Chúng tôi chia sẻ những câu chuyện vui quanh bàn ăn sau một tuần bận rộn." }
+        ], phrases: [{ sentenceIndex: 0, start: 0, end: 2, text: "Every Friday evening", vi: "mỗi tối thứ Sáu", note: "Trạng từ tần suất." }, { sentenceIndex: 2, start: 4, end: 6, text: "around the table", vi: "quanh bàn ăn", note: "Cụm giới từ chỉ vị trí." }] },
+      { id: "p4", category: "Công việc", title: "Writing Clear Emails", titleVi: "Viết email rõ ràng", level: "B1",
+        sentences: [
+          { en: "Clear emails save time for everyone on your team.", vi: "Những email rõ ràng giúp tiết kiệm thời gian cho mọi người trong nhóm." },
+          { en: "Always start with a short subject line and state your main request early.", vi: "Hãy luôn bắt đầu bằng tiêu đề ngắn gọn và nêu rõ yêu cầu chính ngay từ đầu." },
+          { en: "Polite language builds trust with colleagues and clients.", vi: "Ngôn ngữ lịch sự xây dựng sự tin tưởng với đồng nghiệp và khách hàng." }
+        ], phrases: [{ sentenceIndex: 0, start: 2, end: 3, text: "save time", vi: "tiết kiệm thời gian", note: "Collocation công sở." }, { sentenceIndex: 1, start: 4, end: 6, text: "short subject line", vi: "dòng tiêu đề ngắn", note: "Thuật ngữ viết email." }] },
+      { id: "p5", category: "Công việc", title: "Preparing for a Meeting", titleVi: "Chuẩn bị cho cuộc họp", level: "B1",
+        sentences: [
+          { en: "Before the meeting starts, review your notes and key numbers.", vi: "Trước khi cuộc họp bắt đầu, hãy xem lại ghi chú và các con số chính." },
+          { en: "Arriving five minutes early shows respect for your coworkers.", vi: "Đến sớm năm phút thể hiện sự tôn trọng với đồng nghiệp." },
+          { en: "Good preparation makes every discussion faster and more productive.", vi: "Sự chuẩn bị tốt giúp mọi cuộc thảo luận nhanh hơn và hiệu quả hơn." }
+        ], phrases: [{ sentenceIndex: 0, start: 0, end: 3, text: "Before the meeting starts", vi: "trước khi cuộc họp bắt đầu", note: "Mệnh đề thời gian." }, { sentenceIndex: 2, start: 0, end: 1, text: "Good preparation", vi: "sự chuẩn bị tốt", note: "Chủ ngữ danh từ." }] },
+      { id: "p6", category: "Công việc", title: "Managing Deadlines Calmly", titleVi: "Quản lý thời hạn công việc bình tĩnh", level: "B1–B2",
+        sentences: [
+          { en: "Breaking a big project into small tasks reduces pressure immediately.", vi: "Chia một dự án lớn thành các nhiệm vụ nhỏ giúp giảm áp lực ngay lập tức." },
+          { en: "Set realistic deadlines and track your progress every afternoon.", vi: "Hãy đặt ra thời hạn thực tế và theo dõi tiến độ mỗi buổi chiều." }
+        ], phrases: [{ sentenceIndex: 0, start: 0, end: 5, text: "Breaking a big project into small", vi: "chia nhỏ dự án lớn", note: "Cấu trúc break A into B." }] },
+      { id: "p7", category: "Du lịch", title: "A Morning at a Local Market", titleVi: "Buổi sáng tại khu chợ địa phương", level: "A2–B1",
+        sentences: [
+          { en: "Early in the morning, the local market becomes lively and colorful.", vi: "Vào sáng sớm, khu chợ địa phương trở nên nhộn nhịp và đầy màu sắc." },
+          { en: "Vendors arrange fresh vegetables, tropical fruits, and warm noodles on wooden tables.", vi: "Người bán bày rau tươi, trái cây nhiệt đới và mì nóng trên những chiếc bàn gỗ." },
+          { en: "Travelers love chatting with friendly sellers while tasting traditional snacks.", vi: "Du khách thích trò chuyện với người bán thân thiện khi thưởng thức món ăn vặt truyền thống." }
+        ], phrases: [{ sentenceIndex: 0, start: 0, end: 3, text: "Early in the morning", vi: "vào sáng sớm", note: "Trạng ngữ thời gian." }, { sentenceIndex: 1, start: 4, end: 5, text: "tropical fruits", vi: "trái cây nhiệt đới", note: "Từ vựng du lịch." }] },
+      { id: "p8", category: "Du lịch", title: "Taking the Night Train", titleVi: "Chuyến tàu đêm", level: "A2–B1",
+        sentences: [
+          { en: "The night train leaves the station at nine and arrives at sunrise.", vi: "Chuyến tàu đêm rời ga lúc chín giờ và đến nơi khi mặt trời mọc." },
+          { en: "Passengers enjoy watching city lights fade into quiet green fields.", vi: "Hành khách thích ngắm ánh đèn thành phố mờ dần thành những cánh đồng xanh yên tĩnh." }
+        ], phrases: [{ sentenceIndex: 0, start: 0, end: 2, text: "The night train", vi: "chuyến tàu đêm", note: "Danh từ ghép." }, { sentenceIndex: 0, start: 10, end: 11, text: "at sunrise", vi: "lúc bình minh", note: "Mốc thời gian." }] },
+      { id: "p9", category: "Du lịch", title: "Packing Light for a Weekend", titleVi: "Chuẩn bị hành lý gọn nhẹ cuối tuần", level: "A2",
+        sentences: [
+          { en: "Packing only one small backpack makes weekend travel much easier.", vi: "Chỉ mang một chiếc ba lô nhỏ giúp việc du lịch cuối tuần dễ dàng hơn nhiều." },
+          { en: "Bring comfortable shoes, a light jacket, and a reusable water bottle.", vi: "Hãy mang theo giày êm, áo khoác mỏng và bình nước dùng lại được." }
+        ], phrases: [{ sentenceIndex: 1, start: 1, end: 2, text: "comfortable shoes", vi: "đôi giày thoải mái", note: "Cụm danh từ." }] },
+      { id: "p10", category: "Công nghệ", title: "Smart Homes and Daily Habits", titleVi: "Ngôi nhà thông minh hằng ngày", level: "A2–B1",
+        sentences: [
+          { en: "Modern smart homes help families save time and energy every day.", vi: "Những ngôi nhà thông minh hiện đại giúp gia đình tiết kiệm thời gian và năng lượng mỗi ngày." },
+          { en: "People often control lights, heaters, and speakers with simple voice commands.", vi: "Mọi người thường điều khiển đèn, máy sưởi và loa bằng câu lệnh giọng nói đơn giản." },
+          { en: "However, users should also protect their personal data carefully.", vi: "Tuy nhiên, người dùng cũng nên bảo vệ dữ liệu cá nhân cẩn thận." }
+        ], phrases: [{ sentenceIndex: 0, start: 1, end: 2, text: "smart homes", vi: "nhà thông minh", note: "Thiết bị tự động hóa." }, { sentenceIndex: 2, start: 6, end: 7, text: "personal data", vi: "dữ liệu cá nhân", note: "Bảo mật thông tin." }] },
+      { id: "p11", category: "Công nghệ", title: "Learning Online Anytime", titleVi: "Học trực tuyến mọi lúc", level: "A2–B1",
+        sentences: [
+          { en: "Digital apps allow learners to practice listening and speaking anywhere.", vi: "Các ứng dụng số cho phép người học luyện nghe và nói ở bất cứ đâu." },
+          { en: "Ten focused minutes on your phone each day builds strong momentum.", vi: "Mười phút tập trung trên điện thoại mỗi ngày tạo ra đà tiến bộ mạnh mẽ." }
+        ], phrases: [{ sentenceIndex: 0, start: 0, end: 1, text: "Digital apps", vi: "ứng dụng số", note: "Công nghệ giáo dục." }] },
+      { id: "p12", category: "Tin tức", title: "Small Steps for a Greener City", titleVi: "Bước nhỏ vì thành phố xanh", level: "B1",
+        sentences: [
+          { en: "Many citizens are choosing bicycles instead of motorbikes for short trips.", vi: "Nhiều người dân đang chọn xe đạp thay vì xe máy cho những chuyến đi ngắn." },
+          { en: "Communities also plant more trees along busy streets to keep neighborhoods cool.", vi: "Các cộng đồng cũng trồng thêm cây dọc phố đông để giữ khu dân cư mát mẻ." },
+          { en: "These small daily actions gradually create a cleaner and healthier city.", vi: "Những hành động nhỏ hằng ngày này dần tạo nên thành phố sạch hơn và khỏe mạnh hơn." }
+        ], phrases: [{ sentenceIndex: 0, start: 5, end: 7, text: "instead of motorbikes", vi: "thay vì xe máy", note: "instead of + N/V-ing." }] },
+      { id: "p13", category: "Tin tức", title: "Solar Power in Schools", titleVi: "Năng lượng mặt trời ở trường học", level: "B1",
+        sentences: [
+          { en: "Several local schools installed solar panels on their roofs this year.", vi: "Một số trường học địa phương đã lắp đặt pin mặt trời trên mái nhà trong năm nay." },
+          { en: "The clean electricity lowers monthly bills and teaches students about sustainability.", vi: "Nguồn điện sạch giúp giảm hóa đơn hằng tháng và dạy học sinh về phát triển bền vững." }
+        ], phrases: [{ sentenceIndex: 0, start: 4, end: 5, text: "solar panels", vi: "tấm pin mặt trời", note: "Thuật ngữ năng lượng." }] },
+      { id: "p14", category: "Truyện ngắn", title: "The Lost Blue Umbrella", titleVi: "Chiếc ô xanh bị thất lạc", level: "A2",
+        sentences: [
+          { en: "Yesterday afternoon, Lan left her blue umbrella on the crowded bus.", vi: "Chiều hôm qua, Lan để quên chiếc ô màu xanh trên chuyến xe buýt đông người." },
+          { en: "This morning, the friendly driver smiled and returned it to her safely.", vi: "Sáng nay, bác tài xế thân thiện mỉm cười và trả lại chiếc ô an toàn cho cô." }
+        ], phrases: [{ sentenceIndex: 0, start: 0, end: 1, text: "Yesterday afternoon", vi: "chiều hôm qua", note: "Dấu hiệu quá khứ đơn." }] },
+      { id: "p15", category: "Truyện ngắn", title: "A Seed on the Balcony", titleVi: "Hạt mầm trên ban công", level: "A2–B1",
+        sentences: [
+          { en: "Last month, Minh planted a tiny seed in a small clay pot.", vi: "Tháng trước, Minh gieo một hạt giống nhỏ vào chiếc chậu đất nung." },
+          { en: "He watered it carefully every evening and placed it in the morning sun.", vi: "Cậu ấy tưới nước cẩn thận mỗi tối và đặt chậu dưới nắng sáng." },
+          { en: "Today, a bright green leaf opened for the very first time.", vi: "Hôm nay, một chiếc lá xanh tươi đã bung nở lần đầu tiên." }
+        ], phrases: [{ sentenceIndex: 2, start: 8, end: 11, text: "very first time", vi: "lần đầu tiên", note: "Nhấn mạnh cột mốc." }] }
+    ];
+
+    const BUILTIN_EXERCISES = [
+      { id: "ex1", tenseKey: "present_simple", signalEn: "every morning", signalVi: "mỗi sáng", verbHint: "Chủ ngữ 'She' số ít dùng drinks (-s).", vi: "Cô ấy thường uống trà xanh mỗi sáng.", chunks: [{ w: "She", r: "S" }, { w: "usually", r: "T" }, { w: "drinks", r: "V" }, { w: "green", r: "O" }, { w: "tea", r: "O" }, { w: "every", r: "T" }, { w: "morning.", r: "T" }], explanation: "'She' ngôi 3 số ít nên dùng 'drinks'. Trạng từ 'usually' đứng trước động từ thường." },
+      { id: "ex2", tenseKey: "present_simple", signalEn: "on weekends", signalVi: "vào cuối tuần", verbHint: "Phủ định dùng 'do not' + V nguyên mẫu (work).", vi: "Họ không làm việc vào cuối tuần.", chunks: [{ w: "They", r: "S" }, { w: "do", r: "V" }, { w: "not", r: "V" }, { w: "work", r: "V" }, { w: "on", r: "T" }, { w: "weekends.", r: "T" }], explanation: "Chủ ngữ số nhiều 'They' phủ định Hiện tại đơn mượn 'do not' + 'work'." },
+      { id: "ex3", tenseKey: "present_continuous", signalEn: "right now", signalVi: "ngay lúc này", verbHint: "'I' + 'am' + V-ing ('reading').", vi: "Tôi đang đọc một cuốn sách thú vị ngay lúc này.", chunks: [{ w: "I", r: "S" }, { w: "am", r: "V" }, { w: "reading", r: "V" }, { w: "an", r: "O" }, { w: "interesting", r: "O" }, { w: "book", r: "O" }, { w: "right", r: "T" }, { w: "now.", r: "T" }], explanation: "Dấu hiệu 'right now' dùng Hiện tại tiếp diễn: 'I am reading'." },
+      { id: "ex4", tenseKey: "present_continuous", signalEn: "now", signalVi: "đang", verbHint: "'The children' số nhiều dùng 'are' + 'playing'.", vi: "Lũ trẻ đang chơi bóng đá trong công viên.", chunks: [{ w: "The", r: "S" }, { w: "children", r: "S" }, { w: "are", r: "V" }, { w: "playing", r: "V" }, { w: "football", r: "O" }, { w: "in", r: "O" }, { w: "the", r: "O" }, { w: "park.", r: "O" }], explanation: "'The children' số nhiều đi với 'are playing'." },
+      { id: "ex5", tenseKey: "past_simple", signalEn: "last Sunday", signalVi: "Chủ nhật tuần trước", verbHint: "Động từ có quy tắc thêm '-ed' ('visited').", vi: "Chúng tôi đã thăm ông bà vào Chủ nhật tuần trước.", chunks: [{ w: "We", r: "S" }, { w: "visited", r: "V" }, { w: "our", r: "O" }, { w: "grandparents", r: "O" }, { w: "last", r: "T" }, { w: "Sunday.", r: "T" }], explanation: "'last Sunday' chỉ quá khứ đã kết thúc nên dùng 'visited'." },
+      { id: "ex6", tenseKey: "past_simple", signalEn: "yesterday", signalVi: "hôm qua", verbHint: "Phủ định quá khứ đơn dùng 'did not' + 'buy'.", vi: "Anh ấy đã không mua chiếc áo khoác đó hôm qua.", chunks: [{ w: "He", r: "S" }, { w: "did", r: "V" }, { w: "not", r: "V" }, { w: "buy", r: "V" }, { w: "that", r: "O" }, { w: "jacket", r: "O" }, { w: "yesterday.", r: "T" }], explanation: "Phủ định Quá khứ đơn: 'did not' + động từ nguyên mẫu 'buy'." },
+      { id: "ex7", tenseKey: "present_perfect", signalEn: "already", signalVi: "đã hoàn thành", verbHint: "'She' + 'has' + 'already' + 'finished'.", vi: "Cô ấy đã hoàn thành bài tập về nhà rồi.", chunks: [{ w: "She", r: "S" }, { w: "has", r: "V" }, { w: "already", r: "T" }, { w: "finished", r: "V" }, { w: "her", r: "O" }, { w: "homework.", r: "O" }], explanation: "'She has already finished' diễn tả hành động đã hoàn tất." },
+      { id: "ex8", tenseKey: "present_perfect", signalEn: "for five years", signalVi: "được năm năm", verbHint: "'They' + 'have lived' + 'for five years.'.", vi: "Họ đã sống ở thành phố này được năm năm.", chunks: [{ w: "They", r: "S" }, { w: "have", r: "V" }, { w: "lived", r: "V" }, { w: "in", r: "O" }, { w: "this", r: "O" }, { w: "city", r: "O" }, { w: "for", r: "T" }, { w: "five", r: "T" }, { w: "years.", r: "T" }], explanation: "Kéo dài từ quá khứ tới hiện tại với 'for five years' dùng HTHT." },
+      { id: "ex9", tenseKey: "future_simple", signalEn: "tomorrow morning", signalVi: "sáng mai", verbHint: "Dùng 'will' + động từ nguyên mẫu ('call').", vi: "Tôi sẽ gọi cho bạn vào sáng mai.", chunks: [{ w: "I", r: "S" }, { w: "will", r: "V" }, { w: "call", r: "V" }, { w: "you", r: "O" }, { w: "tomorrow", r: "T" }, { w: "morning.", r: "T" }], explanation: "Tương lai đơn: 'I will call you tomorrow morning.'." },
+      { id: "ex10", tenseKey: "future_simple", signalEn: "next week", signalVi: "tuần tới", verbHint: "Dùng 'will' + 'start'.", vi: "Chúng ta sẽ bắt đầu dự án mới vào tuần tới.", chunks: [{ w: "We", r: "S" }, { w: "will", r: "V" }, { w: "start", r: "V" }, { w: "the", r: "O" }, { w: "new", r: "O" }, { w: "project", r: "O" }, { w: "next", r: "T" }, { w: "week.", r: "T" }], explanation: "Kế hoạch tuần tới dùng 'will start'." }
+    ];
+
+    /* Procedural Offline Generator */
+    const GEN_SUBJECTS = [
+      { en: "I", vi: "Tôi", p: "1s" }, { en: "We", vi: "Chúng tôi", p: "1p" }, { en: "They", vi: "Họ", p: "3p" },
+      { en: "She", vi: "Cô ấy", p: "3s" }, { en: "He", vi: "Anh ấy", p: "3s" }, { en: "My sister", vi: "Chị gái tôi", p: "3s" },
+      { en: "The teacher", vi: "Giáo viên", p: "3s" }, { en: "Many students", vi: "Nhiều học sinh", p: "3p" }
+    ];
+
+    const GEN_ACTIONS = [
+      { base: "read", s: "reads", ing: "reading", past: "read", pp: "read", vi: "đọc", objShort: "English books", objShortVi: "sách tiếng Anh", objMed: "useful English books", objMedVi: "những cuốn sách tiếng Anh hữu ích", place: "in the quiet library", placeVi: "trong thư viện yên tĩnh", tail: "to improve vocabulary", tailVi: "để cải thiện từ vựng" },
+      { base: "drink", s: "drinks", ing: "drinking", past: "drank", pp: "drunk", vi: "uống", objShort: "warm tea", objShortVi: "trà ấm", objMed: "fresh green tea", objMedVi: "trà xanh tươi", place: "on the sunny balcony", placeVi: "trên ban công đầy nắng", tail: "to relax after work", tailVi: "để thư giãn sau giờ làm" },
+      { base: "cook", s: "cooks", ing: "cooking", past: "cooked", pp: "cooked", vi: "nấu", objShort: "healthy meals", objShortVi: "các bữa ăn lành mạnh", objMed: "delicious healthy meals", objMedVi: "những bữa ăn ngon và lành mạnh", place: "in the clean kitchen", placeVi: "trong căn bếp sạch sẽ", tail: "for the whole family", tailVi: "cho cả gia đình" },
+      { base: "study", s: "studies", ing: "studying", past: "studied", pp: "studied", vi: "học", objShort: "new words", objShortVi: "từ vựng mới", objMed: "daily English phrases", objMedVi: "các cụm từ tiếng Anh hằng ngày", place: "at the wooden desk", placeVi: "tại chiếc bàn gỗ", tail: "to speak more confidently", tailVi: "để nói tự tin hơn" },
+      { base: "water", s: "waters", ing: "watering", past: "watered", pp: "watered", vi: "tưới", objShort: "green plants", objShortVi: "cây xanh", objMed: "small garden plants", objMedVi: "những chậu cây nhỏ trong vườn", place: "behind the house", placeVi: "phía sau ngôi nhà", tail: "to keep them fresh", tailVi: "để giữ chúng luôn tươi tốt" },
+      { base: "write", s: "writes", ing: "writing", past: "wrote", pp: "written", vi: "viết", objShort: "short notes", objShortVi: "ghi chú ngắn", objMed: "helpful study notes", objMedVi: "những ghi chú học tập hữu ích", place: "in a blue notebook", placeVi: "trong cuốn sổ màu xanh", tail: "to remember key ideas", tailVi: "để ghi nhớ ý chính" },
+      { base: "visit", s: "visits", ing: "visiting", past: "visited", pp: "visited", vi: "thăm", objShort: "the park", objShortVi: "công viên", objMed: "a peaceful local park", objMedVi: "một công viên địa phương yên bình", place: "near the river", placeVi: "gần bờ sông", tail: "to enjoy fresh air", tailVi: "để tận hưởng không khí trong lành" },
+      { base: "clean", s: "cleans", ing: "cleaning", past: "cleaned", pp: "cleaned", vi: "dọn dẹp", objShort: "the room", objShortVi: "căn phòng", objMed: "the bright living room", objMedVi: "phòng khách sáng sủa", place: "with great care", placeVi: "rất cẩn thận", tail: "to keep the home tidy", tailVi: "để giữ nhà cửa gọn gàng" }
+    ];
+
+    const GEN_TIMES = {
+      present_simple: { short: "every day", shortVi: "mỗi ngày", long: "every morning", longVi: "mỗi sáng" },
+      present_continuous: { short: "now", shortVi: "bây giờ", long: "right now", longVi: "ngay lúc này" },
+      present_perfect: { short: "recently", shortVi: "gần đây", long: "for three months", longVi: "được ba tháng" },
+      present_perfect_continuous: { short: "all morning", shortVi: "cả buổi sáng", long: "for two hours", longVi: "suốt hai giờ qua" },
+      past_simple: { short: "yesterday", shortVi: "hôm qua", long: "last weekend", longVi: "cuối tuần trước" },
+      past_continuous: { short: "last night", shortVi: "tối qua", long: "at eight last night", longVi: "lúc tám giờ tối qua" },
+      past_perfect: { short: "before dinner", shortVi: "trước bữa tối", long: "before we arrived", longVi: "trước khi chúng tôi đến" },
+      past_perfect_continuous: { short: "before noon", shortVi: "trước buổi trưa", long: "for two hours before dinner", longVi: "suốt hai giờ trước bữa tối" },
+      future_simple: { short: "tomorrow", shortVi: "ngày mai", long: "next weekend", longVi: "cuối tuần tới" },
+      future_continuous: { short: "tomorrow evening", shortVi: "tối mai", long: "at nine tomorrow morning", longVi: "lúc chín giờ sáng mai" },
+      future_perfect: { short: "by Monday", shortVi: "trước thứ Hai", long: "by the end of this week", longVi: "trước cuối tuần này" },
+      future_perfect_continuous: { short: "by noon", shortVi: "tính đến trưa", long: "for two hours by noon", longVi: "được hai giờ tính đến trưa" }
+    };
+
+    const pick = a => a[Math.floor(Math.random() * a.length)];
+    function getRange(mode, custom) {
+      if (mode === "short") return { min: 5, max: 8, label: "5–8 từ" };
+      if (mode === "medium") return { min: 9, max: 13, label: "9–13 từ" };
+      if (mode === "long") return { min: 14, max: 20, label: "14–20 từ" };
+      const c = Math.max(3, Math.min(40, Number(custom) || 12));
+      return { min: Math.max(3, c - 1), max: c + 1, label: `~${c} từ` };
+    }
+
+    function conjugate(subj, action, tKey) {
+      const s3 = subj.p === "3s", s1 = subj.p === "1s";
+      const m = {
+        present_simple: { en: s3 ? action.s : action.base, viP: "thường", hint: s3 ? `V(s/es): ${action.s}` : `V nguyên mẫu: ${action.base}` },
+        present_continuous: { en: `${s1 ? "am" : s3 ? "is" : "are"} ${action.ing}`, viP: "đang", hint: `${s1 ? "am" : s3 ? "is" : "are"} + ${action.ing}` },
+        present_perfect: { en: `${s3 ? "has" : "have"} ${action.pp}`, viP: "đã", hint: `${s3 ? "has" : "have"} + ${action.pp}` },
+        present_perfect_continuous: { en: `${s3 ? "has" : "have"} been ${action.ing}`, viP: "đã và đang", hint: `${s3 ? "has" : "have"} been + ${action.ing}` },
+        past_simple: { en: action.past, viP: "đã", hint: `V2/ed: ${action.past}` },
+        past_continuous: { en: `${s1 || s3 ? "was" : "were"} ${action.ing}`, viP: "đã đang", hint: `${s1 || s3 ? "was" : "were"} + ${action.ing}` },
+        past_perfect: { en: `had ${action.pp}`, viP: "đã", hint: `had + ${action.pp}` },
+        past_perfect_continuous: { en: `had been ${action.ing}`, viP: "đã liên tục", hint: `had been + ${action.ing}` },
+        future_simple: { en: `will ${action.base}`, viP: "sẽ", hint: `will + ${action.base}` },
+        future_continuous: { en: `will be ${action.ing}`, viP: "sẽ đang", hint: `will be + ${action.ing}` },
+        future_perfect: { en: `will have ${action.pp}`, viP: "sẽ hoàn thành", hint: `will have + ${action.pp}` },
+        future_perfect_continuous: { en: `will have been ${action.ing}`, viP: "sẽ liên tục", hint: `will have been + ${action.ing}` }
+      };
+      return m[tKey] || m.present_simple;
+    }
+
+    function buildSentence(tKey, range, forcedAct = null) {
+      const subj = pick(GEN_SUBJECTS), act = forcedAct || pick(GEN_ACTIONS);
+      const v = conjugate(subj, act, tKey), t = GEN_TIMES[tKey] || GEN_TIMES.present_simple;
+      let oEn = act.objShort, oVi = act.objShortVi, tEn = t.short, tVi = t.shortVi, pEn = "", pVi = "", tailEn = "", tailVi = "";
+      if (range.max >= 9) { oEn = act.objMed; oVi = act.objMedVi; tEn = t.long; tVi = t.longVi; }
+      if (range.max >= 12) { pEn = act.place; pVi = act.placeVi; }
+      if (range.max >= 15) { tailEn = act.tail; tailVi = act.tailVi; }
+      const sW = subj.en.split(" "), vW = v.en.split(" "), oW = oEn.split(" "), pW = pEn ? pEn.split(" ") : [], tailW = tailEn ? tailEn.split(" ") : [], tW = tEn.split(" ");
+      const chunks = [...sW.map(w => ({ w, r: "S" })), ...vW.map(w => ({ w, r: "V" })), ...oW.map(w => ({ w, r: "O" })), ...pW.map(w => ({ w, r: "O" })), ...tailW.map(w => ({ w, r: "O" })), ...tW.map(w => ({ w, r: "T" }))];
+      chunks[chunks.length - 1].w += ".";
+      const vi = [subj.vi, v.viP, act.vi, oVi, pVi, tailVi, tVi].filter(Boolean).join(" ").replace(/\s+/g, " ") + ".";
+      return {
+        en: chunks.map(c => c.w).join(" "), vi, tenseKey: tKey, signalEn: tEn, signalVi: tVi, verbHint: v.hint, chunks,
+        phrases: [
+          { text: subj.en, start: 0, end: sW.length - 1, vi: subj.vi, note: "Chủ ngữ (S)." },
+          { text: v.en, start: sW.length, end: sW.length + vW.length - 1, vi: `${v.viP} ${act.vi}`, note: `Động từ (${TENSE_MAP[tKey].vi}).` },
+          { text: oEn, start: sW.length + vW.length, end: sW.length + vW.length + oW.length - 1, vi: oVi, note: "Tân ngữ (O)." },
+          { text: tEn, start: chunks.length - tW.length, end: chunks.length - 1, vi: tVi, note: "Dấu hiệu thời gian." }
+        ],
+        explanation: `Câu dùng ${TENSE_MAP[tKey].vi} (${TENSE_MAP[tKey].en}) với dấu hiệu "${tEn}". Cấu trúc: ${v.hint}.`
+      };
+    }
+
+    function generatePassage(mode, custom, count) {
+      const n = Math.max(1, Math.min(30, Number(count) || 3));
+      const range = getRange(mode, custom);
+      const pool = ["present_simple", "present_continuous", "past_simple", "present_perfect", "future_simple"];
+      const sentences = [], phrases = [];
+      for (let i = 0; i < n; i++) {
+        const b = buildSentence(pick(pool), range, GEN_ACTIONS[(i + Math.floor(Math.random() * GEN_ACTIONS.length)) % GEN_ACTIONS.length]);
+        sentences.push({ en: b.en, vi: b.vi });
+        b.phrases.forEach(ph => phrases.push({ sentenceIndex: i, ...ph }));
+      }
+      return { id: `gen_${Date.now()}`, category: "Tạo tự động", title: `Random Practice (${n} sentences)`, titleVi: `Bài đọc sinh ngẫu nhiên • ${n} câu (${range.label})`, level: "Tùy chỉnh", isGenerated: true, sentences, phrases };
+    }
+
+    /* State & Storage */
+    const STORAGE_KEY = "english_with_dtai_v4";
+    const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+    const yesterdayISO = () => { const d = new Date(); d.setDate(d.getDate() - 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("linguavn_premium_v3");
+        if (raw) {
+          const p = JSON.parse(raw);
+          return { streak: p.streak || 0, lastActiveDate: p.lastActiveDate || null, passageScores: p.passageScores || {}, completedExercises: p.completedExercises || {}, reviewSentences: Array.isArray(p.reviewSentences) ? p.reviewSentences : [], vocabBank: Array.isArray(p.vocabBank) ? p.vocabBank : [], speechRate: p.speechRate === 0.75 ? 0.75 : 1 };
+        }
+      } catch (e) {}
+      return { streak: 0, lastActiveDate: null, passageScores: {}, completedExercises: {}, reviewSentences: [], vocabBank: [], speechRate: 1 };
+    }
+
+    let appState = loadState();
+    let passages = [...BUILTIN_PASSAGES];
+    let exercises = [...BUILTIN_EXERCISES];
+    let activeCategory = "Tất cả";
+    let currentPassageId = passages[0].id;
+
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {} updateHeaderStats(); }
+    function recordActivity() { const t = todayISO(); if (appState.lastActiveDate === t) return; appState.streak = appState.lastActiveDate === yesterdayISO() ? appState.streak + 1 : 1; appState.lastActiveDate = t; saveState(); }
+    function updateHeaderStats() {
+      document.getElementById("statStreak").textContent = appState.streak;
+      const doneP = BUILTIN_PASSAGES.filter(p => typeof appState.passageScores[p.id] === "number").length;
+      const doneE = BUILTIN_EXERCISES.filter(ex => Boolean(appState.completedExercises[ex.id])).length;
+      document.getElementById("statProgress").textContent = `${doneP + doneE}/${BUILTIN_PASSAGES.length + BUILTIN_EXERCISES.length}`;
+      document.getElementById("statNotebookTotal").textContent = appState.reviewSentences.length + appState.vocabBank.length;
+      document.querySelectorAll(".speed-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.speed) === appState.speechRate));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("visible");
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("visible"), 2400);
+    }
+
+    function speakEnglish(text, btn = null) {
+      if (!("speechSynthesis" in window)) { showToast("Trình duyệt chưa hỗ trợ đọc giọng nói."); return; }
+      window.speechSynthesis.cancel();
+      const utt = new SpeechSynthesisUtterance(text); utt.lang = "en-US"; utt.rate = appState.speechRate || 1;
+      const v = window.speechSynthesis.getVoices();
+      const enV = v.find(x => x.lang === "en-US") || v.find(x => x.lang && x.lang.startsWith("en"));
+      if (enV) utt.voice = enV;
+      document.querySelectorAll(".speaking").forEach(x => x.classList.remove("speaking"));
+      if (btn) btn.classList.add("speaking");
+      utt.onend = () => { if (btn) btn.classList.remove("speaking"); };
+      utt.onerror = () => { if (btn) btn.classList.remove("speaking"); };
+      window.speechSynthesis.speak(utt);
+    }
+
+    document.querySelectorAll(".speed-btn").forEach(b => b.addEventListener("click", () => { appState.speechRate = Number(b.dataset.speed); saveState(); showToast(`Tốc độ đọc: ${appState.speechRate}x`); }));
+    document.querySelectorAll(".drawer-trigger").forEach(b => b.addEventListener("click", () => document.getElementById(b.dataset.drawer).classList.toggle("open")));
+
+    function switchMainTab(id) {
+      document.querySelectorAll(".seg-tab").forEach(b => { b.classList.toggle("active", b.dataset.tab === id); b.setAttribute("aria-selected", b.dataset.tab === id ? "true" : "false"); });
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === id));
+      clearSelectionAndClosePopover();
+    }
+    function switchSubTab(id) {
+      document.querySelectorAll(".sub-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.subtab === id));
+      document.querySelectorAll(".sub-panel").forEach(p => p.classList.toggle("active", p.id === id));
+    }
+    document.querySelectorAll(".seg-tab").forEach(b => b.addEventListener("click", () => switchMainTab(b.dataset.tab)));
+    document.querySelectorAll(".sub-tab-btn").forEach(b => b.addEventListener("click", () => switchSubTab(b.dataset.subtab)));
+    document.querySelectorAll(".mob-tab-btn").forEach(b => b.addEventListener("click", () => {
+      const a = b.dataset.mobAction;
+      if (a === "notebook") { openNotebookModal(); return; }
+      document.querySelectorAll(".mob-tab-btn").forEach(x => x.classList.remove("active")); b.classList.add("active");
+      if (a === "reading") switchMainTab("tab-reading");
+      if (a === "builder") { switchMainTab("tab-builder"); switchSubTab("sub-practice"); }
+      if (a === "tenses") { switchMainTab("tab-builder"); switchSubTab("sub-tenses"); }
+    }));
+
+    /* Tab 1: Passages, Custom Text, Smart Popover & Grading */
+    let selectionState = { sentenceIndex: null, startWordIndex: null, endWordIndex: null };
+    let currentPopoverData = { word: "", pos: "", meaning: "", isSpan: false };
+
+    const getCurrentPassage = () => passages.find(p => p.id === currentPassageId) || passages[0];
+
+    function tokenizeSentence(str) {
+      return str.trim().split(/\s+/).filter(Boolean).map((raw, idx) => {
+        const m = raw.match(/^([^A-Za-z0-9']*)([A-Za-z0-9'-]+)([^A-Za-z0-9']*)$/);
+        if (m) return { index: idx, leading: m[1], word: m[2], normalized: m[2].toLowerCase(), trailing: m[3] };
+        return { index: idx, leading: "", word: raw, normalized: raw.toLowerCase().replace(/[^a-z0-9']/g, ""), trailing: "" };
+      });
+    }
+
+    document.getElementById("pWordRange").addEventListener("change", e => document.getElementById("pCustomWordWrap").classList.toggle("visible", e.target.value === "custom"));
+
+    document.getElementById("generatePassageBtn").addEventListener("click", () => {
+      const p = generatePassage(document.getElementById("pWordRange").value, document.getElementById("pCustomWordCount").value, document.getElementById("pSentenceCount").value);
+      passages = [p, ...passages.filter(x => !x.isGenerated || x.category === "Văn bản tự dán")];
+      activeCategory = "Tất cả";
+      currentPassageId = p.id;
+      document.getElementById("readingDrawer").classList.remove("open");
+      renderCategories(); renderPassageList(); renderCurrentPassage();
+      showToast(`Đã tạo bài mới (${p.sentences.length} câu)`);
+    });
+
+    document.getElementById("applyCustomTextBtn").addEventListener("click", () => {
+      const rawEn = document.getElementById("customEnInput").value.trim();
+      if (!rawEn) { showToast("Hãy dán ít nhất 1 câu tiếng Anh"); return; }
+      const enParts = rawEn.split(/(?<=[.!?])\s+|\n+/).map(s => s.trim()).filter(Boolean);
+      const rawVi = document.getElementById("customViInput").value.trim();
+      const viParts = rawVi ? rawVi.split(/(?<=[.!?])\s+|\n+/).map(s => s.trim()).filter(Boolean) : [];
+      const sentences = enParts.map((en, i) => ({ en, vi: viParts[i] || "(Bạn có thể tự đối chiếu câu này hoặc dán bản dịch mẫu khi tạo)" }));
+      const p = { id: `custom_${Date.now()}`, category: "Văn bản tự dán", title: "Custom Pasted Text", titleVi: `Văn bản bạn tự dán (${sentences.length} câu)`, level: "Tự do", isGenerated: true, hasCustomVi: viParts.length > 0, sentences, phrases: [] };
+      passages = [p, ...passages];
+      activeCategory = "Tất cả";
+      currentPassageId = p.id;
+      document.getElementById("readingDrawer").classList.remove("open");
+      renderCategories(); renderPassageList(); renderCurrentPassage();
+      showToast(`Đã nạp ${sentences.length} câu để luyện dịch`);
+    });
+
+    function renderCategories() {
+      const cats = ["Tất cả", "Đời sống", "Công việc", "Du lịch", "Công nghệ", "Tin tức", "Truyện ngắn"];
+      if (passages.some(p => p.category === "Văn bản tự dán")) cats.push("Văn bản tự dán");
+      const el = document.getElementById("categoryFilters"); el.innerHTML = "";
+      cats.forEach(c => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "cat-pill" + (activeCategory === c ? " active" : ""); b.textContent = c;
+        b.addEventListener("click", () => { activeCategory = c; renderCategories(); renderPassageList(); });
+        el.appendChild(b);
+      });
+    }
+
+    function renderPassageList() {
+      const list = activeCategory === "Tất cả" ? passages : passages.filter(p => p.category === activeCategory);
+      const el = document.getElementById("passageList"); el.innerHTML = "";
+      list.forEach((p, i) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "passage-card" + (p.id === currentPassageId ? " active" : "") + (p.isGenerated ? " generated" : "");
+        const best = appState.passageScores[p.id];
+        let chip = `<span>${i + 1}</span>`;
+        if (p.isGenerated) chip = `<span class="score-chip gen">Tùy chỉnh</span>`;
+        if (typeof best === "number") chip = `<span class="score-chip ${best < 70 ? "low" : ""}">${best}%</span>`;
+        b.innerHTML = `<div class="p-meta"><span>${p.category}</span>${chip}</div><p class="p-title">${p.title}</p><p class="p-sub">${p.titleVi}</p>`;
+        b.addEventListener("click", () => { currentPassageId = p.id; clearSelectionAndClosePopover(); renderPassageList(); renderCurrentPassage(); });
+        el.appendChild(b);
+      });
+    }
+
+    function renderCurrentPassage() {
+      const p = getCurrentPassage();
+      document.getElementById("passageTitle").textContent = p.title;
+      document.getElementById("passageTitleVi").textContent = p.titleVi;
+      document.getElementById("passageTopic").textContent = p.category;
+      document.getElementById("passageLevel").textContent = p.level;
+      document.getElementById("sentenceCountBadge").textContent = `${p.sentences.length} câu`;
+
+      const area = document.getElementById("readingText"); area.innerHTML = "";
+      p.sentences.forEach((s, sIdx) => {
+        const row = document.createElement("div"); row.className = "sentence-row";
+        const aBtn = document.createElement("button"); aBtn.type = "button"; aBtn.className = "audio-dot"; aBtn.title = "Nghe câu"; aBtn.innerHTML = SVG.speaker;
+        aBtn.addEventListener("click", e => { e.stopPropagation(); speakEnglish(s.en, aBtn); });
+        const content = document.createElement("div"); content.className = "sentence-content";
+        tokenizeSentence(s.en).forEach(tok => {
+          if (tok.leading) { const sp = document.createElement("span"); sp.className = "punct"; sp.textContent = tok.leading; content.appendChild(sp); }
+          const w = document.createElement("span"); w.className = "word-token"; w.textContent = tok.word;
+          w.dataset.sentenceIndex = String(sIdx); w.dataset.wordIndex = String(tok.index);
+          w.addEventListener("click", e => { e.stopPropagation(); handleWordClick(sIdx, tok.index, w); });
+          content.appendChild(w);
+          if (tok.trailing) { const sp = document.createElement("span"); sp.className = "punct"; sp.textContent = tok.trailing; content.appendChild(sp); }
+          content.appendChild(document.createTextNode(" "));
+        });
+        row.appendChild(aBtn); row.appendChild(content); area.appendChild(row);
+      });
+
+      const kpWrap = document.getElementById("phraseStripWrap");
+      const kp = document.getElementById("keyPhrasesContainer"); kp.innerHTML = "";
+      if (p.phrases && p.phrases.length) {
+        kpWrap.style.display = "flex";
+        p.phrases.slice(0, 8).forEach(ph => {
+          const pill = document.createElement("button"); pill.type = "button"; pill.className = "phrase-pill"; pill.textContent = ph.text;
+          pill.addEventListener("click", e => { e.stopPropagation(); selectSpan(ph.sentenceIndex, ph.start, ph.end); });
+          kp.appendChild(pill);
+        });
+      } else { kpWrap.style.display = "none"; }
+
+      document.getElementById("quickReferenceText").innerHTML = p.sentences.map((s, i) => `<p style="margin:4px 0;"><strong>Câu ${i + 1}:</strong> ${s.vi}</p>`).join("");
+      document.getElementById("quickReferenceBox").style.display = "none";
+      document.getElementById("toggleReferenceBtn").textContent = "Xem bản dịch mẫu";
+      document.getElementById("translationInput").value = "";
+      document.getElementById("gradingResults").classList.remove("visible");
+    }
+
+    function clearWordHighlights() { document.querySelectorAll(".word-token").forEach(el => el.classList.remove("selected-single", "selected-span", "span-start", "span-end")); }
+    function clearSelectionAndClosePopover() {
+      selectionState = { sentenceIndex: null, startWordIndex: null, endWordIndex: null };
+      clearWordHighlights();
+      document.getElementById("wordPopover").classList.remove("visible");
+      document.getElementById("popoverBackdrop").classList.remove("visible");
+    }
+    function selectSpan(sIdx, start, end) {
+      selectionState = { sentenceIndex: sIdx, startWordIndex: start, endWordIndex: end };
+      highlightSelection();
+      const target = document.querySelector(`.word-token[data-sentence-index="${sIdx}"][data-word-index="${end}"]`);
+      if (target) showSpanPopover(sIdx, start, end, target);
+    }
+    function handleWordClick(sIdx, wIdx, el) {
+      const expand = selectionState.sentenceIndex === sIdx && selectionState.startWordIndex !== null && selectionState.endWordIndex === selectionState.startWordIndex && selectionState.startWordIndex !== wIdx;
+      if (expand) {
+        const s = Math.min(selectionState.startWordIndex, wIdx), e = Math.max(selectionState.startWordIndex, wIdx);
+        selectionState = { sentenceIndex: sIdx, startWordIndex: s, endWordIndex: e };
+        highlightSelection(); showSpanPopover(sIdx, s, e, el);
+      } else {
+        selectionState = { sentenceIndex: sIdx, startWordIndex: wIdx, endWordIndex: wIdx };
+        highlightSelection(); showSingleWordPopover(sIdx, wIdx, el);
+      }
+    }
+    function highlightSelection() {
+      clearWordHighlights();
+      const { sentenceIndex: s, startWordIndex: a, endWordIndex: b } = selectionState;
+      if (s === null) return;
+      if (a === b) { const el = document.querySelector(`.word-token[data-sentence-index="${s}"][data-word-index="${a}"]`); if (el) el.classList.add("selected-single"); }
+      else {
+        for (let i = a; i <= b; i++) {
+          const el = document.querySelector(`.word-token[data-sentence-index="${s}"][data-word-index="${i}"]`);
+          if (!el) continue; el.classList.add("selected-span");
+          if (i === a) el.classList.add("span-start"); if (i === b) el.classList.add("span-end");
+        }
+      }
+    }
+    function positionPopover(anchor) {
+      const pop = document.getElementById("wordPopover"), bd = document.getElementById("popoverBackdrop");
+      pop.classList.add("visible");
+      if (window.innerWidth < 768) { bd.classList.add("visible"); return; }
+      bd.classList.remove("visible");
+      const r = anchor.getBoundingClientRect(), pr = pop.getBoundingClientRect(), m = 12;
+      pop.style.left = `${Math.max(m, Math.min(window.innerWidth - pr.width - m, r.left + r.width / 2 - pr.width / 2))}px`;
+      let top = r.bottom + 10; if (top + pr.height > window.innerHeight - m) top = Math.max(m, r.top - pr.height - 10);
+      pop.style.top = `${top}px`;
+    }
+    function syncPopSave() {
+      const b = document.getElementById("popoverSaveVocabBtn");
+      const s = appState.vocabBank.some(v => v.word.toLowerCase() === currentPopoverData.word.toLowerCase());
+      b.classList.toggle("saved", s); b.innerHTML = s ? SVG.check : SVG.bookmark;
+    }
+    function showSingleWordPopover(sIdx, wIdx, anchor) {
+      const p = getCurrentPassage(), tok = tokenizeSentence(p.sentences[sIdx].en)[wIdx];
+      const entry = smartLookup(tok.word, p.dictionary);
+      currentPopoverData = { word: tok.word, pos: entry.pos, meaning: entry.meanings.join(", "), isSpan: false };
+      document.getElementById("popoverWord").textContent = tok.word;
+      const pe = document.getElementById("popoverPos"); pe.classList.remove("span"); pe.textContent = entry.pos;
+      document.getElementById("popoverBody").innerHTML = `<div style="font-size:0.78rem;color:var(--text-muted);">Nghĩa phổ biến:</div><ul>${entry.meanings.map(m => `<li>${m}</li>`).join("")}</ul>`;
+      document.getElementById("popoverHint").textContent = "Chạm thêm 1 từ cùng câu để dịch cụm";
+      document.getElementById("popoverModeTag").textContent = "Từ đơn";
+      syncPopSave(); positionPopover(anchor);
+    }
+    function showSpanPopover(sIdx, start, end, anchor) {
+      const p = getCurrentPassage(), toks = tokenizeSentence(p.sentences[sIdx].en).slice(start, end + 1);
+      const text = toks.map(t => t.word).join(" ");
+      const exact = (p.phrases || []).find(ph => ph.sentenceIndex === sIdx && ph.start === start && ph.end === end);
+      const body = document.getElementById("popoverBody");
+      let meaning = "";
+      if (exact) {
+        meaning = exact.vi;
+        body.innerHTML = `<div style="font-size:0.78rem;color:var(--text-muted);">Nghĩa theo ngữ cảnh:</div><div class="pop-context">${exact.vi}</div>${exact.note ? `<div class="pop-note"><strong>Ghi chú:</strong> ${exact.note}</div>` : ""}`;
+      } else {
+        meaning = toks.map(t => smartLookup(t.word, p.dictionary).meanings[0]).join(" ");
+        body.innerHTML = `<ul>${toks.map(t => `<li><strong>${t.word}:</strong> ${smartLookup(t.word, p.dictionary).meanings[0]}</li>`).join("")}</ul><div class="pop-note">Câu mẫu: <em>${p.sentences[sIdx].vi}</em></div>`;
+      }
+      currentPopoverData = { word: text, pos: `Cụm từ (${toks.length} từ)`, meaning, isSpan: true };
+      document.getElementById("popoverWord").textContent = text;
+      const pe = document.getElementById("popoverPos"); pe.classList.add("span"); pe.textContent = currentPopoverData.pos;
+      document.getElementById("popoverHint").textContent = "Chạm ra ngoài để bỏ chọn";
+      document.getElementById("popoverModeTag").textContent = "Cụm từ";
+      syncPopSave(); positionPopover(anchor);
+    }
+
+    document.getElementById("popoverSaveVocabBtn").addEventListener("click", e => {
+      e.stopPropagation();
+      const idx = appState.vocabBank.findIndex(v => v.word.toLowerCase() === currentPopoverData.word.toLowerCase());
+      if (idx >= 0) { appState.vocabBank.splice(idx, 1); showToast("Đã bỏ khỏi sổ tay"); }
+      else { appState.vocabBank.unshift({ word: currentPopoverData.word, pos: currentPopoverData.pos, meaning: currentPopoverData.meaning, savedAt: todayISO() }); showToast(`Đã lưu "${currentPopoverData.word}"`); }
+      saveState(); syncPopSave();
+    });
+    document.getElementById("popoverSpeakBtn").addEventListener("click", e => { e.stopPropagation(); speakEnglish(currentPopoverData.word, e.currentTarget); });
+    document.getElementById("popoverCloseBtn").addEventListener("click", e => { e.stopPropagation(); clearSelectionAndClosePopover(); });
+    document.getElementById("popoverBackdrop").addEventListener("click", clearSelectionAndClosePopover);
+    document.getElementById("speakPassageBtn").addEventListener("click", e => speakEnglish(getCurrentPassage().sentences.map(s => s.en).join(" "), e.currentTarget));
+    document.addEventListener("click", e => { const pop = document.getElementById("wordPopover"); if (pop.classList.contains("visible") && !pop.contains(e.target) && !e.target.classList.contains("word-token") && !e.target.classList.contains("phrase-pill")) clearSelectionAndClosePopover(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") { clearSelectionAndClosePopover(); closeNotebookModal(); } });
+
+    /* Grading Similarity */
+    const stripAcc = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D");
+    const normVi = (s, plain = false) => (plain ? stripAcc(s || "") : (s || "")).toLowerCase().trim().replace(/[.,!?;:"'()\[\]{}…—–\-]/g, " ").replace(/\s+/g, " ").trim();
+    const jaccard = (a, b) => { if (!a.length && !b.length) return 1; if (!a.length || !b.length) return 0; const sa = new Set(a), sb = new Set(b); let i = 0; sa.forEach(x => { if (sb.has(x)) i++; }); return i / (sa.size + sb.size - i); };
+    const bigrams = t => t.length < 2 ? t : t.slice(0, -1).map((x, i) => `${x} ${t[i + 1]}`);
+    function lev(a, b) {
+      const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i; for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      return dp[m][n];
+    }
+    const similarity = (u, r) => {
+      const un = normVi(u), rn = normVi(r); if (!un) return 0;
+      const ut = un.split(" "), rt = rn.split(" ");
+      return Math.round(Math.max(0, Math.min(1, jaccard(ut, rt) * 0.4 + jaccard(bigrams(ut), bigrams(rt)) * 0.25 + (1 - lev(un, rn) / Math.max(un.length, rn.length)) * 0.25 + jaccard(normVi(u, true).split(" "), normVi(r, true).split(" ")) * 0.1)) * 100);
+    };
+
+    document.getElementById("clearTranslationBtn").addEventListener("click", () => { document.getElementById("translationInput").value = ""; document.getElementById("gradingResults").classList.remove("visible"); });
+    document.getElementById("toggleReferenceBtn").addEventListener("click", e => { const b = document.getElementById("quickReferenceBox"), s = b.style.display === "none"; b.style.display = s ? "block" : "none"; e.currentTarget.textContent = s ? "Ẩn bản dịch mẫu" : "Xem bản dịch mẫu"; });
+
+    document.getElementById("checkTranslationBtn").addEventListener("click", () => {
+      const raw = document.getElementById("translationInput").value.trim();
+      if (!raw) { showToast("Hãy nhập bản dịch trước khi kiểm tra"); return; }
+      const p = getCurrentPassage();
+      const parts = raw.split(/(?<=[.!?])\s+|\n+/).map(s => s.trim()).filter(Boolean);
+      const breakdown = document.getElementById("sentenceBreakdown"); breakdown.innerHTML = "";
+      let sum = 0;
+      p.sentences.forEach((ref, i) => {
+        const u = parts[i] || "", sc = similarity(u, ref.vi); sum += sc;
+        const cls = sc >= 80 ? "good" : sc >= 70 ? "warn" : "low", isLow = sc < 70;
+        const revId = `${p.id}_s${i}`, saved = appState.reviewSentences.some(r => r.id === revId);
+        const card = document.createElement("div"); card.className = `feedback-card ${cls}`;
+        card.innerHTML = `
+          <div class="fb-head"><strong style="font-size:0.89rem;">Câu ${i + 1} — <span style="font-family:var(--font-en);font-weight:500;color:var(--text-secondary);">${ref.en}</span></strong>
+          <div style="display:flex;gap:6px;align-items:center;"><span class="fb-badge ${cls}">${isLow ? "Cần lưu ý" : sc >= 80 ? "Tốt" : "Khá"} • ${sc}%</span>
+          ${isLow ? `<button type="button" class="btn ${saved ? "btn-saved" : "btn-coral-outline"}" data-save-rev="${revId}">${saved ? "Đã lưu" : "Lưu ôn tập"}</button>` : ""}</div></div>
+          <div class="fb-compare"><div class="fb-col"><span>Bản dịch của bạn</span>${u || "<em>(Chưa nhập)</em>"}</div><div class="fb-col"><span>Gợi ý chuẩn</span>${ref.vi}</div></div>`;
+        if (isLow && !saved) {
+          const btn = card.querySelector(`[data-save-rev="${revId}"]`);
+          btn.addEventListener("click", () => { appState.reviewSentences.unshift({ id: revId, passageTitle: p.title, en: ref.en, vi: ref.vi, userAttempt: u || "(Chưa nhập)", score: sc, savedAt: todayISO() }); saveState(); btn.className = "btn btn-saved"; btn.textContent = "Đã lưu"; btn.disabled = true; showToast("Đã lưu vào sổ tay"); });
+        }
+        breakdown.appendChild(card);
+      });
+      const overall = Math.round(sum / p.sentences.length);
+      document.getElementById("overallScoreValue").textContent = `${overall}%`;
+      const ring = document.getElementById("scoreRingCircle"), circ = 2 * Math.PI * 32;
+      ring.style.strokeDasharray = `${circ}`; ring.style.strokeDashoffset = `${circ - (overall / 100) * circ}`;
+      ring.style.stroke = overall >= 80 ? "var(--emerald)" : overall >= 70 ? "var(--amber)" : "var(--coral)";
+      document.getElementById("overallScoreTitle").textContent = overall >= 85 ? "Xuất sắc!" : overall >= 70 ? "Làm tốt lắm!" : "Cần ôn thêm các câu tô đỏ";
+      document.getElementById("overallScoreDesc").textContent = `Độ tương đồng trung bình ${overall}% trên ${p.sentences.length} câu.`;
+      document.getElementById("gradingResults").classList.add("visible");
+      document.getElementById("gradingResults").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (typeof appState.passageScores[p.id] !== "number" || overall > appState.passageScores[p.id]) appState.passageScores[p.id] = overall;
+      recordActivity(); renderPassageList();
+    });
+
+    /* Tab 2: Sentence Builder with UNLIMITED Progressive Hints */
+    const FILTER_PILLS = [{ key: "all", label: "Tất cả" }, { key: "present_simple", label: "Hiện tại đơn" }, { key: "present_continuous", label: "HT tiếp diễn" }, { key: "past_simple", label: "Quá khứ đơn" }, { key: "present_perfect", label: "HT hoàn thành" }, { key: "future_simple", label: "Tương lai đơn" }];
+    let activeFilter = "all", filteredEx = [...exercises], currentExIdx = 0, poolChips = [], answerChips = [], hintStep = 0;
+
+    function populateTenseSelect() {
+      document.getElementById("bTenseSelect").innerHTML = `<option value="random">Ngẫu nhiên tất cả 12 thì</option>` + TENSES_12.map(t => `<option value="${t.key}">${t.vi} (${t.en})</option>`).join("");
+    }
+    document.getElementById("bWordRange").addEventListener("change", e => document.getElementById("bCustomWordWrap").classList.toggle("visible", e.target.value === "custom"));
+    document.getElementById("toggleRoleColors").addEventListener("change", e => document.getElementById("builderZonesWrap").classList.toggle("roles-enabled", e.target.checked));
+    document.getElementById("generateSentenceBtn").addEventListener("click", () => {
+      const sel = document.getElementById("bTenseSelect").value;
+      const tKey = sel === "random" ? pick(TENSES_12).key : sel;
+      const b = buildSentence(tKey, getRange(document.getElementById("bWordRange").value, document.getElementById("bCustomWordCount").value));
+      exercises.unshift({ id: `gen_ex_${Date.now()}`, tenseKey: tKey, signalEn: b.signalEn, signalVi: b.signalVi, verbHint: b.verbHint, vi: b.vi, chunks: b.chunks, explanation: b.explanation, isGenerated: true });
+      activeFilter = "all"; filteredEx = [...exercises]; currentExIdx = 0;
+      document.getElementById("builderDrawer").classList.remove("open");
+      renderFilters(); loadExercise(); showToast("Đã tạo câu mới ngẫu nhiên");
+    });
+
+    const shuffle = a => { const c = [...a]; for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; };
+    function renderFilters() {
+      const el = document.getElementById("tenseFilters"); el.innerHTML = "";
+      FILTER_PILLS.forEach(f => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "filter-pill" + (activeFilter === f.key ? " active" : ""); b.textContent = f.label;
+        b.addEventListener("click", () => { activeFilter = f.key; filteredEx = f.key === "all" ? [...exercises] : exercises.filter(x => x.tenseKey === f.key); currentExIdx = 0; renderFilters(); loadExercise(); });
+        el.appendChild(b);
+      });
+    }
+    function renderDots() {
+      const el = document.getElementById("exerciseDots"); el.innerHTML = "";
+      filteredEx.slice(0, 14).forEach((ex, i) => {
+        const b = document.createElement("button"); b.type = "button";
+        b.className = "ex-dot" + (i === currentExIdx ? " active" : "") + (appState.completedExercises[ex.id] ? " done" : "");
+        b.textContent = ex.isGenerated ? "+" : String(i + 1);
+        b.addEventListener("click", () => { currentExIdx = i; loadExercise(); });
+        el.appendChild(b);
+      });
+      document.getElementById("exerciseCounter").textContent = `${currentExIdx + 1} / ${filteredEx.length}`;
+    }
+
+    function updateHintsUI() {
+      const ex = filteredEx[currentExIdx], info = TENSE_MAP[ex.tenseKey];
+      const badge = document.getElementById("tenseQuizBadge"), promptEl = document.getElementById("builderPromptVi");
+      const b1 = document.getElementById("hintBoxStep1"), b2 = document.getElementById("hintBoxStep2"), b3 = document.getElementById("hintBoxStep3");
+      const hBtn = document.getElementById("hintBtn");
+
+      if (hintStep >= 1) {
+        const esc = ex.signalVi.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        promptEl.innerHTML = `“${ex.vi.replace(new RegExp(esc, "i"), m => `<span class="signal-mark">${m}</span>`)}”`;
+        badge.innerHTML = `${SVG.tag} Thì: <strong>${info.vi} (${info.en})</strong>`;
+        b1.classList.add("visible");
+        b1.innerHTML = `<strong>Bước 1 — Dấu hiệu &amp; Thì:</strong> “${ex.signalEn}” (${ex.signalVi}) → <strong>${info.vi}</strong>.`;
+      } else {
+        promptEl.textContent = `“${ex.vi}”`; badge.innerHTML = `${SVG.lock} Chế độ tự nhận diện thì`; b1.classList.remove("visible");
+      }
+
+      if (hintStep >= 2) {
+        b2.classList.add("visible");
+        b2.innerHTML = `<strong>Bước 2 — Công thức:</strong> <div><span class="formula-pill">${info.pos}</span></div>`;
+      } else { b2.classList.remove("visible"); }
+
+      if (hintStep >= 3) {
+        const subjWords = ex.chunks.filter(c => c.r === "S").map(c => c.w).join(" ");
+        b3.classList.add("visible");
+        b3.innerHTML = `<strong>Bước 3 — Chủ ngữ &amp; Động từ:</strong> Chủ ngữ: <strong>${subjWords}</strong> • ${ex.verbHint}`;
+      } else { b3.classList.remove("visible"); }
+
+      if (hintStep < 3) hBtn.innerHTML = `${SVG.bulb} Gợi ý (${hintStep + 1}/…)`;
+      else hBtn.innerHTML = `${SVG.bulb} Gợi ý từ tiếp theo`;
+    }
+
+    /* UNLIMITED Progressive Hint Click Handler */
+    document.getElementById("hintBtn").addEventListener("click", () => {
+      const ex = filteredEx[currentExIdx];
+      if (!ex) return;
+      hintStep += 1;
+      updateHintsUI();
+
+      // Step 4+: Reveal exact next word in sequence (never locks/disables!)
+      if (hintStep >= 4) {
+        const target = ex.chunks.map(c => c.w);
+        // Find first index that is missing or wrong
+        let mismatchIdx = -1;
+        for (let i = 0; i < target.length; i++) {
+          if (!answerChips[i] || answerChips[i].word !== target[i]) {
+            mismatchIdx = i;
+            break;
+          }
+        }
+        if (mismatchIdx === -1) {
+          showToast("Câu đã xếp đúng hoàn toàn! Nhấn Kiểm tra nhé.");
+          return;
+        }
+        // Return any wrong chips starting from mismatchIdx back to pool
+        while (answerChips.length > mismatchIdx) {
+          const removed = answerChips.pop();
+          removed.hinted = false;
+          poolChips.push(removed);
+        }
+        // Move the exact correct word for mismatchIdx from pool into answerZone
+        const desiredWord = target[mismatchIdx];
+        const poolIdx = poolChips.findIndex(c => c.word === desiredWord);
+        if (poolIdx >= 0) {
+          const [chip] = poolChips.splice(poolIdx, 1);
+          chip.hinted = true;
+          answerChips.push(chip);
+          renderChips();
+          showToast(`Gợi ý từ #${mismatchIdx + 1}: "${desiredWord}"`);
+        }
+      }
+    });
+
+    function loadExercise() {
+      const ex = filteredEx[currentExIdx]; if (!ex) return;
+      hintStep = 0;
+      let s = shuffle(ex.chunks.map((c, i) => ({ id: `${ex.id}_${i}`, word: c.w, role: c.r, hinted: false })));
+      if (s.length > 1 && s.map(x => x.word).join(" ") === ex.chunks.map(x => x.w).join(" ")) s.reverse();
+      poolChips = s; answerChips = [];
+      document.getElementById("answerZone").classList.remove("correct", "incorrect");
+      document.getElementById("builderFeedback").className = "builder-feedback";
+      updateHintsUI(); renderDots(); renderChips();
+    }
+
+    function renderChips() {
+      const az = document.getElementById("answerZone"), pz = document.getElementById("wordPoolZone");
+      az.innerHTML = ""; pz.innerHTML = "";
+      if (!answerChips.length) az.innerHTML = `<span class="chip-placeholder">Chạm vào các thẻ từ bên dưới để ghép câu...</span>`;
+      answerChips.forEach(c => {
+        const b = document.createElement("button"); b.type = "button";
+        b.className = "word-chip in-answer" + (c.hinted ? " hinted-chip" : "");
+        b.dataset.role = c.role; b.textContent = c.word;
+        b.addEventListener("click", () => { c.hinted = false; answerChips = answerChips.filter(x => x.id !== c.id); poolChips.push(c); az.classList.remove("correct", "incorrect"); document.getElementById("builderFeedback").classList.remove("visible"); renderChips(); });
+        az.appendChild(b);
+      });
+      if (!poolChips.length) pz.innerHTML = `<span class="chip-placeholder">Đã chọn hết tất cả các từ.</span>`;
+      poolChips.forEach(c => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "word-chip"; b.dataset.role = c.role; b.textContent = c.word;
+        b.addEventListener("click", () => { poolChips = poolChips.filter(x => x.id !== c.id); answerChips.push(c); az.classList.remove("correct", "incorrect"); document.getElementById("builderFeedback").classList.remove("visible"); renderChips(); });
+        pz.appendChild(b);
+      });
+    }
+
+    document.getElementById("shufflePoolBtn").addEventListener("click", () => { poolChips = shuffle(poolChips); renderChips(); });
+    document.getElementById("resetOrderBtn").addEventListener("click", loadExercise);
+    document.getElementById("speakBuilderBtn").addEventListener("click", e => speakEnglish(filteredEx[currentExIdx].chunks.map(c => c.w).join(" "), e.currentTarget));
+    document.getElementById("nextExerciseBtn").addEventListener("click", () => { currentExIdx = (currentExIdx + 1) % filteredEx.length; loadExercise(); });
+
+    document.getElementById("checkOrderBtn").addEventListener("click", () => {
+      const ex = filteredEx[currentExIdx];
+      if (!answerChips.length) { showToast("Hãy chọn từ để ghép câu trước"); return; }
+      const info = TENSE_MAP[ex.tenseKey], u = answerChips.map(c => c.word).join(" "), t = ex.chunks.map(c => c.w).join(" "), ok = u === t;
+      if (hintStep < 3) { hintStep = 3; updateHintsUI(); }
+      const az = document.getElementById("answerZone"); az.classList.remove("correct", "incorrect"); az.classList.add(ok ? "correct" : "incorrect");
+      const fb = document.getElementById("builderFeedback"); fb.className = `builder-feedback visible ${ok ? "correct" : "incorrect"}`;
+      fb.innerHTML = ok
+        ? `<h4>${SVG.check} Chính xác!</h4><p><strong>Câu đúng:</strong> ${t}</p><p><strong>Giải thích:</strong> ${ex.explanation}</p>`
+        : `<h4>${SVG.xCircle} Chưa chính xác</h4><p><strong>Bạn ghép:</strong> ${u}</p><p><strong>Đáp án đúng:</strong> ${t}</p><p><strong>Giải thích (${info.vi}):</strong> ${ex.explanation}</p>`;
+      if (ok) { appState.completedExercises[ex.id] = true; recordActivity(); renderDots(); }
+    });
+
+    /* 12 Tenses Library */
+    function render12Tenses() {
+      const el = document.getElementById("tensesLibraryContainer"); el.innerHTML = "";
+      [{ k: "present", label: "Nhóm Hiện Tại (Present)", dot: "" }, { k: "past", label: "Nhóm Quá Khứ (Past)", dot: "past" }, { k: "future", label: "Nhóm Tương Lai (Future)", dot: "future" }].forEach(g => {
+        const h = document.createElement("div"); h.className = "tense-group-title"; h.innerHTML = `<span class="tense-group-dot ${g.dot}"></span>${g.label}`; el.appendChild(h);
+        TENSES_12.filter(t => t.group === g.k).forEach((t, idx) => {
+          const acc = document.createElement("div"); acc.className = "tense-accordion" + (g.k === "present" && idx === 0 ? " open" : "");
+          acc.innerHTML = `
+            <button type="button" class="tense-acc-head"><div class="tense-acc-left"><span class="tense-acc-title">${t.vi}</span><span class="tense-acc-en">${t.en}</span><span class="tense-acc-formula">${t.pos}</span></div>${SVG.chevron}</button>
+            <div class="tense-acc-body"><div class="tense-acc-inner">
+              <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);"><strong>Cách dùng:</strong> ${t.usage}</p>
+              <div><div class="f-row"><span class="f-sign pos">+</span><span class="f-code">${t.pos}</span></div><div class="f-row"><span class="f-sign neg">−</span><span class="f-code">${t.neg}</span></div><div class="f-row"><span class="f-sign que">?</span><span class="f-code">${t.que}</span></div></div>
+              <div class="signal-tags">${t.signals.map(s => `<span class="signal-tag">${s}</span>`).join("")}</div>
+              <div class="example-card"><div><div style="font-family:var(--font-en);font-weight:700;font-size:0.88rem;">${t.exEn}</div><div style="font-size:0.8rem;color:var(--text-secondary);">${t.exVi}</div></div>
+              <div style="display:flex;gap:6px;flex-shrink:0;"><button type="button" class="icon-btn" data-speak="${t.key}">${SVG.speaker}</button><button type="button" class="btn btn-primary btn-sm" data-prac="${t.key}">Luyện tập</button></div></div>
+            </div></div>`;
+          acc.querySelector(".tense-acc-head").addEventListener("click", () => acc.classList.toggle("open"));
+          acc.querySelector(`[data-speak="${t.key}"]`).addEventListener("click", e => { e.stopPropagation(); speakEnglish(t.exEn, e.currentTarget); });
+          acc.querySelector(`[data-prac="${t.key}"]`).addEventListener("click", e => { e.stopPropagation(); document.getElementById("bTenseSelect").value = t.key; switchSubTab("sub-practice"); document.getElementById("generateSentenceBtn").click(); });
+          el.appendChild(acc);
+        });
+      });
+    }
+
+    /* Notebook Modal */
+    let activeMTab = "vocab";
+    function openNotebookModal() { document.getElementById("notebookModalBackdrop").classList.add("visible"); renderNotebook(); }
+    function closeNotebookModal() { document.getElementById("notebookModalBackdrop").classList.remove("visible"); }
+    function renderNotebook() {
+      document.getElementById("modalVocabCount").textContent = appState.vocabBank.length;
+      document.getElementById("modalSentenceCount").textContent = appState.reviewSentences.length;
+      document.querySelectorAll(".modal-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.mtab === activeMTab));
+      const body = document.getElementById("notebookModalBody"); body.innerHTML = "";
+      if (activeMTab === "vocab") {
+        if (!appState.vocabBank.length) { body.innerHTML = `<div class="empty-state">Chưa có từ vựng nào.<br />Chạm vào từ ở Tab 1 rồi nhấn đánh dấu để lưu.</div>`; return; }
+        appState.vocabBank.forEach((v, i) => {
+          const c = document.createElement("div"); c.className = "note-card";
+          c.innerHTML = `<div class="note-meta"><span><strong>${v.pos}</strong> • ${v.savedAt}</span><div style="display:flex;gap:6px;"><button type="button" class="icon-btn" data-sv="${i}">${SVG.speaker}</button><button type="button" class="btn btn-secondary btn-sm" data-dv="${i}">Xóa</button></div></div><p style="font-family:var(--font-en);font-weight:800;">${v.word}</p><p style="color:var(--primary);">${v.meaning}</p>`;
+          c.querySelector(`[data-sv="${i}"]`).addEventListener("click", e => speakEnglish(v.word, e.currentTarget));
+          c.querySelector(`[data-dv="${i}"]`).addEventListener("click", () => { appState.vocabBank.splice(i, 1); saveState(); renderNotebook(); });
+          body.appendChild(c);
+        });
+      } else {
+        if (!appState.reviewSentences.length) { body.innerHTML = `<div class="empty-state">Chưa có câu dịch nào cần lưu ý.</div>`; return; }
+        appState.reviewSentences.forEach((r, i) => {
+          const c = document.createElement("div"); c.className = "note-card review";
+          c.innerHTML = `<div class="note-meta"><span><strong>${r.passageTitle}</strong> • ${r.score}%</span><div style="display:flex;gap:6px;"><button type="button" class="icon-btn" data-sr="${i}">${SVG.speaker}</button><button type="button" class="btn btn-secondary btn-sm" data-dr="${i}">Đã thuộc</button></div></div><p style="font-family:var(--font-en);"><strong>Câu gốc:</strong> ${r.en}</p><p><strong>Bạn dịch:</strong> ${r.userAttempt}</p><p style="color:var(--emerald-dark);"><strong>Gợi ý chuẩn:</strong> ${r.vi}</p>`;
+          c.querySelector(`[data-sr="${i}"]`).addEventListener("click", e => speakEnglish(r.en, e.currentTarget));
+          c.querySelector(`[data-dr="${i}"]`).addEventListener("click", () => { appState.reviewSentences.splice(i, 1); saveState(); renderNotebook(); });
+          body.appendChild(c);
+        });
+      }
+    }
+    document.querySelectorAll(".modal-tab-btn").forEach(b => b.addEventListener("click", () => { activeMTab = b.dataset.mtab; renderNotebook(); }));
+    document.getElementById("openNotebookBtn").addEventListener("click", openNotebookModal);
+    document.getElementById("closeNotebookBtn").addEventListener("click", closeNotebookModal);
+    document.getElementById("notebookModalBackdrop").addEventListener("click", e => { if (e.target.id === "notebookModalBackdrop") closeNotebookModal(); });
+
+    /* Initialize */
+    updateHeaderStats();
+    renderCategories();
+    renderPassageList();
+    renderCurrentPassage();
+    populateTenseSelect();
+    renderFilters();
+    loadExercise();
+    render12Tenses();
+  </script>
+</body>
+</html>
